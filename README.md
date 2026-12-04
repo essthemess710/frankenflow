@@ -136,9 +136,9 @@ Click **Load Demo Data** in Mission Control to see the full experience.
 | Component | Technology |
 |---|---|
 | UI | React 18 + TypeScript |
-| Build | Vite 5 |
+| Build | Vite 8.4.1 |
 | Persistence | IndexedDB (local only) |
-| Tests | Vitest 2 |
+| Tests | Vitest 5.1.2 |
 | Styling | Inline styles (zero CSS dependencies) |
 | External APIs | None |
 
@@ -150,8 +150,10 @@ Click **Load Demo Data** in Mission Control to see the full experience.
 
 ## Running Locally
 
+**Prerequisite:** Node.js 24.x. If using nvm, run `nvm install` and `nvm use` before installing dependencies.
+
 ```bash
-npm install
+npm ci
 npm run dev
 # Open http://localhost:5173
 ```
@@ -275,7 +277,7 @@ For the full contribution timeline, see `PROVENANCE.md`.
 
 ## License
 
-Not yet selected. The founder will confirm the open-source license. The project's commitments — free access, no data selling, community contributions — will be reflected in the license choice.
+FrankenFlow is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0). See the [LICENSE](LICENSE) file for details.
 
 ---
 
