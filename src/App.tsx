@@ -26,7 +26,7 @@ export default function App() {
         </div>
       )}
 
-      {store.activeTab === 'galaxy'         && <GalaxyView onNavigate={store.setActiveTab} onViewMissionQueue={() => store.setActiveTab('dashboard')} />}
+      {store.activeTab === 'galaxy'         && <GalaxyView onNavigate={store.setActiveTab} onViewMissionQueue={() => store.setActiveTab('dashboard')} hasData={store.receipts.length > 0} />}
       {store.activeTab === 'dashboard'      && <DashboardView store={store} />}
       {store.activeTab === 'receipts'       && <ReceiptsView store={store} />}
       {store.activeTab === 'campaigns'      && <CampaignsView />}

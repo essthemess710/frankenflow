@@ -30,10 +30,13 @@ const NODES: OrbitalNode[] = [
 type Props = {
   onNavigate: (tab: AppTab) => void
   onViewMissionQueue: () => void
+  hasData: boolean
 }
 
-export function GalaxyView({ onNavigate, onViewMissionQueue }: Props) {
-  const [view, setView] = useState<'orbital' | 'list'>('orbital')
+export function GalaxyView({ onNavigate, onViewMissionQueue, hasData }: Props) {
+  // On narrow viewports, default to list view to avoid 1000px orbital overflow
+  const preferListView = window.innerWidth < 640
+  const [view, setView] = useState<'orbital' | 'list'>(preferListView ? 'list' : 'orbital')
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   function handleNodeClick(node: OrbitalNode) {
@@ -50,7 +53,8 @@ export function GalaxyView({ onNavigate, onViewMissionQueue }: Props) {
           Creator Galaxy
         </h1>
         <p style={{ color: '#d1d5db', fontSize: '1rem', maxWidth: '700px', margin: '0 auto 20px' }}>
-          Navigate your creative universe. You are the center. Everything orbits around you.
+          FrankenFlow finds the most valuable use of your time — based on what you already own.
+          No subscriptions. No tracking. All reasoning visible.
         </p>
         <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
           <button
@@ -86,6 +90,93 @@ export function GalaxyView({ onNavigate, onViewMissionQueue }: Props) {
           </button>
         </div>
       </div>
+
+      {/* Hero explanation panel — only shown when no data loaded (first-time visitors) */}
+      {!hasData && (
+        <div style={{
+          maxWidth: '720px',
+          margin: '0 auto',
+          width: '100%',
+          borderRadius: '16px',
+          border: '1px solid rgba(163, 230, 53, 0.25)',
+          background: 'linear-gradient(135deg, rgba(26, 31, 58, 0.95), rgba(45, 53, 97, 0.6))',
+          padding: '24px 28px',
+        }}>
+          <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#fcd34d', marginBottom: '10px' }}>
+            What does FrankenFlow do?
+          </div>
+          <p style={{ color: '#d1d5db', fontSize: '0.95rem', lineHeight: 1.65, marginBottom: '16px' }}>
+            It answers one question: <em style={{ color: '#f3f4f6' }}>"Given what I already own and how much time I have — what is the most valuable use of my time today?"</em>
+          </p>
+          <p style={{ color: '#9ca3af', fontSize: '0.875rem', marginBottom: '20px' }}>
+            Upload your receipts → see which campaigns you qualify for → run the optimizer → approve and export your content plan.
+          </p>
+
+          {/* Step chips (B2) */}
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '20px' }}>
+            {[
+              { n: '1', label: 'Upload receipts', tab: 'receipts' as AppTab },
+              { n: '2', label: 'Run optimizer', tab: 'dashboard' as AppTab },
+              { n: '3', label: 'Export content plan', tab: 'export' as AppTab },
+            ].map(step => (
+              <button
+                key={step.n}
+                onClick={() => onNavigate(step.tab)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '8px 14px',
+                  borderRadius: '20px',
+                  background: 'rgba(139, 92, 246, 0.15)',
+                  border: '1px solid rgba(139, 92, 246, 0.4)',
+                  color: '#d1d5db',
+                  fontSize: '0.825rem',
+                  fontWeight: 500,
+                  cursor: 'pointer',
+                  transition: 'background 0.15s ease',
+                }}
+              >
+                <span style={{
+                  width: '20px',
+                  height: '20px',
+                  borderRadius: '50%',
+                  background: 'rgba(139, 92, 246, 0.5)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: '0.72rem',
+                  fontWeight: 700,
+                  color: '#d4a5ff',
+                  flexShrink: 0,
+                }}>
+                  {step.n}
+                </span>
+                {step.label}
+              </button>
+            ))}
+          </div>
+
+          <button
+            onClick={onViewMissionQueue}
+            style={{
+              padding: '11px 24px',
+              borderRadius: '24px',
+              background: 'linear-gradient(135deg, #a3e635, #84cc16)',
+              color: '#1a1f3a',
+              fontWeight: 700,
+              fontSize: '0.9rem',
+              border: 'none',
+              cursor: 'pointer',
+            }}
+          >
+            ⚡ Try the demo — 30 seconds to see it working
+          </button>
+          <div style={{ marginTop: '10px', fontSize: '0.75rem', color: '#6b7280' }}>
+            Loads 15 fictional campaigns and 10 demo receipts. All data stays in your browser.
+          </div>
+        </div>
+      )}
 
       {/* Orbital View */}
       {view === 'orbital' && (
@@ -244,7 +335,7 @@ export function GalaxyView({ onNavigate, onViewMissionQueue }: Props) {
         </div>
       )}
 
-      {/* Logo placeholder */}
+      {/* Logo */}
       <div style={{ textAlign: 'center', marginTop: '24px', paddingBottom: '16px' }}>
         <div style={{
           display: 'inline-flex',
@@ -255,10 +346,8 @@ export function GalaxyView({ onNavigate, onViewMissionQueue }: Props) {
           border: '1px solid rgba(212, 165, 255, 0.2)',
           background: 'rgba(26, 31, 58, 0.6)',
         }}>
-          {/* Logo placement: add <img src="/logo.svg" ... /> here when logo is ready */}
-          <span style={{ fontSize: '1.4rem' }}>🧬</span>
+          <img src="/logo.svg" alt="FrankenFlow logo" style={{ height: '36px', width: 'auto' }} />
           <div style={{ textAlign: 'left' }}>
-            <div style={{ fontSize: '1rem', fontWeight: 700, color: '#d4a5ff', letterSpacing: '-0.01em' }}>FrankenFlow</div>
             <div style={{ fontSize: '0.68rem', color: '#6b7280', letterSpacing: '0.08em' }}>YOUR CREATIVE UNIVERSE</div>
           </div>
         </div>
