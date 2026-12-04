@@ -46,3 +46,22 @@ An honest record of who built what and with which tools. This supports reproduci
 **AI assistant disclosure:** Kiro wrote all code in this session. Sage contributed architectural direction and strategic framing at the founder's direction prior to this session. No proprietary code was imported from other projects.  
 **Human review:** Pending founder review  
 **Tests:** 21 passing, including 3 independent exhaustive-search verification tests
+
+---
+
+### 2025-12-04 — Mission Update: Free, Open-Source, Human-Centered
+**Actor:** Kiro (Kiro CLI, session sess_fb8136b7-de03-41fe-be23-e672b856b6e5)  
+**Directed by:** Founder (mission principles update)  
+**What was done:**
+- Updated all project documentation to reflect free, open-source, human-centered mission
+- Created PHILOSOPHY.md documenting core principles: "Create more value. Consume less. Built for people, not platforms."
+- Clarified: no subscriptions, ads, affiliate commissions, or data selling
+- Added Originality Guardian to roadmap (content provenance + platform policy education)
+- Documented constraints: never guarantee approval, never claim to override platform decisions
+- Updated .kiro/steering/frankenflow-dev.md with mission principles
+- Updated README, SUBMISSION, HANDOFF, DECISIONS, BUILD_STATUS
+- Clarified: license pending founder confirmation
+- Clarified: roadmap features blocked until verification audit complete
+
+**AI assistant disclosure:** Kiro implemented documentation updates per founder's mission statement. No code changes.  
+**Human review:** Pending founder review

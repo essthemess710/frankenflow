@@ -55,6 +55,13 @@ Production build verified.
 
 ## Upcoming
 
-- [ ] README.md for judges/reviewers
-- [ ] Accessibility validation
-- [ ] Privacy & security audit
+After verification audit completion:
+- [ ] Originality Guardian (roadmap priority — content provenance, platform policy education)
+- [ ] README update for community contributions
+- [ ] License selection (founder confirmation required)
+- [ ] Distribution strategy (how do creators install this?)
+- [ ] Receipt image OCR (Phase 5)
+- [ ] Calendar export (Phase 5)
+- [ ] Creator Galaxy visualization (Phase 5)
+
+**Roadmap features blocked until verification audit is complete.**
