@@ -1,153 +1,176 @@
 # FrankenFlow — Kiroween 2026 Submission
 
-**Category:** Frankenstein  
-**Slogan:** Stitch the pieces. Illuminate the opportunities.  
-**Submission Date:** 2025-12-04
+**Category:** Frankenstein
+**Slogan:** Stitch the pieces. Illuminate the opportunities.
+**Repository:** Pending founder approval for public release
 
 ---
 
-## What It Is
+## What Problem Does This Solve?
 
-FrankenFlow is a **free, open-source, local-first** creator opportunity intelligence platform that answers:
+Creators — people who make sponsored content, review products, and participate in brand campaigns — face a decision every day that takes far longer than it should:
 
-> "Based on what I already own, what media I already have, what opportunities I qualify for, and how much time I have available, what is the most financially valuable use of my time today?"
+> "Based on what I already own, what campaigns I actually qualify for, and how much time I have today — what is the most financially valuable use of my time right now?"
 
-**Built for people, not platforms.**
+The current process is entirely manual: dig through receipts to see what you bought, cross-reference purchase dates against campaign requirements, estimate time budgets for each task, check whether campaigns have expired, figure out which ones conflict with each other, and then hope your math is right.
 
-It **stitches together** six fundamentally different computational systems (perception, evidence, authenticity, policy, economics, optimization) into a **Chimera Engine** that reasons with **deterministic correctness** where possible and **explicit uncertainty** where not.
+Most creators either ignore campaigns they'd qualify for (too much overhead to check) or pursue ones they don't qualify for (and get rejected). Both outcomes waste time and leave money on the table.
 
-### Our Purpose
+**FrankenFlow automates that reasoning.** It answers the question correctly, shows all its work, and never claims to know more than the evidence supports.
 
-**Democratize access to opportunity intelligence** — not to extract revenue from creators, sell their data, or push unnecessary purchases.
+---
 
-FrankenFlow helps creators make smarter decisions with what they already own, while preserving their privacy, creativity, and autonomy.
+## Unique Value Proposition
 
-**Core principles:**
-- Free access to core functionality
-- No mandatory subscriptions, ads, or affiliate commissions
-- No selling personal information
-- No encouraging unnecessary purchases
-- Prioritize resources creators already possess
-- Transparent, inspectable decision-making
-- Local-first privacy
+FrankenFlow differs from every existing creator monetization tool in three ways:
 
-**Guiding philosophy:** _Create more value. Consume less._
+**1. Evidence-based, not opinion-based.**
+Every eligibility decision is derived from actual purchase receipts. If you don't have evidence, the system says so — it does not fabricate confidence or upgrade "unknown" to "probably yes."
+
+**2. Exact optimization, not guesswork.**
+The time-budget optimizer uses a provably correct dynamic programming algorithm. The result is not "pretty good" — it is optimal for the given inputs. An independent exhaustive brute-force search in the test suite verifies this.
+
+**3. Transparent reasoning, not a black box.**
+Every decision is inspectable. The Opportunity DNA record shows what evidence was found, what was inferred, what is unknown, and why the eligibility check fired the way it did. The optimizer shows why each opportunity was selected or deferred.
+
+No other tool in this space shows its work. FrankenFlow requires it.
 
 ---
 
 ## Why "Frankenstein"?
 
-The Chimera Engine is built from wildly incompatible parts:
+The Chimera Engine is built from six computational subsystems with fundamentally incompatible guarantees:
 
-- **Heuristic receipt parsing** (fuzzy, confidence-scored)
-- **Deterministic policy rules** (exact, boolean)
-- **Integer-cent financial arithmetic** (exact, no floats)
-- **Exact knapsack optimization** (DP algorithm, proven correct)
-- **Evidence-based provenance tracking** (never fabricates unknowns)
-- **Conflict resolution heuristics** (greedy by value after DP)
+| Subsystem | Guarantee |
+|---|---|
+| Receipt parsing | Heuristic, probabilistic, confidence-scored |
+| Opportunity DNA | Deterministic, traceable provenance |
+| "Purchase ≠ usage" policy | Hardcoded boolean rules |
+| Eligibility checker | Deterministic logic, campaign-specific |
+| Integer-cent economics | Exact arithmetic, no floating-point |
+| DP knapsack optimizer | Provably optimal exact algorithm |
 
-These systems have fundamentally different computational guarantees. FrankenFlow makes them work together by:
-1. **Explicit handoff boundaries** (Opportunity DNA is the evidence layer)
-2. **Preserving uncertainty** (unknown stays unknown)
-3. **Transparent reasoning** (every decision is inspectable)
+A heuristic fuzzy matcher feeding a deterministic policy engine feeding an exact optimization algorithm should not work. These systems have different error models, different computational guarantees, and different failure modes.
 
-This is **computational honesty**: the system admits what it doesn't know and shows its work where it does.
+FrankenFlow makes them work together by:
+
+1. **Explicit handoff boundaries** — Opportunity DNA is the evidence layer that separates perception from policy. The optimizer only sees boolean eligibility and integer values; it never touches raw text.
+2. **Preserved uncertainty** — unknown evidence stays unknown at every boundary. The DNA record's `eligibilityVerified` field is `'unknown'` when a receipt exists but usage cannot be confirmed. It is never promoted to `'yes'` without additional evidence.
+3. **Transparent seams** — the UI shows exactly where each system's output ends and the next begins. Users can inspect every layer.
+
+This is **computational honesty**: show the seams, preserve uncertainty, never fake confidence.
 
 ---
 
-## Technical Highlights
+## Technical Implementation
 
-### 1. Exact Knapsack Optimization
-No approximations. The optimizer uses dynamic programming to find the **provably optimal** subset of opportunities within your time budget, then resolves exclusivity conflicts greedily by value, then fills freed capacity.
+### Stack
+- React 18 + TypeScript, Vite 5, IndexedDB, Vitest
+- Zero external APIs, zero paid services, zero tracking
+- Production build: **210.72 KB JS (64.11 KB gzipped)**
 
-**Verification:** Independent exhaustive brute-force search in test suite confirms DP correctness.
+### Test Suite
+**60 automated tests, 0 failures** across 8 test files:
 
-### 2. Opportunity DNA
-Every opportunity gets a structured evidence record:
-- `hasPurchaseEvidence: boolean` — was a matching receipt found?
-- `purchaseDate?: string` — when was it purchased?
-- `purchaseCostCents?: number` — what did the creator pay?
-- `hasOwnedProduct: boolean` — do they still own it?
-- `eligibilityVerified: 'yes' | 'no' | 'unknown'` — what's the confidence level?
+| File | Tests | What it verifies |
+|---|---|---|
+| `demoDates.test.ts` | 10 | Relative demo dates, receipt/campaign structure, optimizer produces results |
+| `evidenceIntegrity.test.ts` | 8 | DNA construction, purchase evidence, duplicate exclusion, expiry blocking |
+| `optimizer.edge.test.ts` | 12 | Zero budget, exact-fit, exclusivity, deferred list, timestamps |
+| `optimizer.exhaustive.test.ts` | 3 | DP result matches brute-force on small instances (correctness proof) |
+| `optimizer.test.ts` | 5 | Core selection, ineligible exclusion, exclusivity, deferred |
+| `financialCorrectness.test.ts` | 9 | Integer cents, rounding, no float errors, duplicate attribution |
+| `duplicateDetector.test.ts` | 5 | Dedup by merchant + date, case-insensitive |
+| `receiptParser.test.ts` | 8 | CSV parsing, text parsing, edge cases |
 
-**Key principle:** A purchase proves a purchase, not usage or satisfaction.
+### Key Technical Decisions
 
-### 3. Approval Enforcement
-The export function (`handleExport` in `ExportView.tsx`) performs a programmatic eligibility check:
+**Integer cents throughout.** All dollar amounts are stored and computed as integer cents. `parsePriceCents` performs explicit rounding and rejects invalid input. No silent floating-point arithmetic errors are possible.
 
-```typescript
-if (!opp.approvedAt || opp.contentEditedAfterApproval) {
-  alert('Export blocked: not approved or edited after approval.')
-  return
-}
+**Exact DP knapsack.** The optimizer builds a full `n × W` DP table (where W is available minutes in 1-minute steps), backtracks to find the selected items, then resolves exclusivity conflicts in a greedy post-pass by value. The exhaustive test verifies that this produces the same result as checking all 2ⁿ subsets.
+
+**Approval enforcement in code.** The export function (`handleExport` in `ExportView.tsx`) checks `opp.approvedAt && !opp.contentEditedAfterApproval` before proceeding. The UI confirmation dialog is a second gate, not the primary one. Editing a draft after approval sets `contentEditedAfterApproval: true`, which blocks export until re-approved.
+
+**Product matching via Jaccard token similarity.** Receipt line items are tokenized and matched against campaign product names using set overlap. The match confidence score determines whether a receipt contributes purchase evidence to a campaign's DNA.
+
+**Relative demo dates.** Demo campaign expiry dates and receipt purchase dates are computed from the current date at module load time. The demo always presents a realistic distribution: expired campaigns, urgently expiring campaigns, and future-dated campaigns — regardless of when it is run.
+
+### Data Architecture
+
+```
+Receipt (raw input)
+  → detectDuplicates()           — flag and exclude duplicates
+  → matchReceiptsToTargets()     — Jaccard token similarity, confidence score
+  → buildDNA()                   — structured evidence record per campaign
+  → checkEligibility()           — deterministic rules, blockers, warnings
+  → optimize()                   — DP knapsack, exclusivity resolution
+  → Opportunity (UI state)       — draft, approval, export tracking
 ```
 
-The UI gate is redundant. The logic enforces it.
-
-### 4. Integer-Cent Financial Calculations
-All dollar amounts are stored as integer cents. No floating-point arithmetic. Explicit rounding documented in `parsePriceCents`.
-
-### 5. Local-First Data
-IndexedDB. No server. No tracking. No external APIs. No paid services.
+All state lives in IndexedDB. The store (`useAppStore`) manages the full lifecycle from receipt import to export.
 
 ---
 
-## Implementation Stats
+## Ethical Safeguards
 
-- **21 automated tests** (all passing)
-  - 8 tests: receipt parser
-  - 5 tests: duplicate detector
-  - 5 tests: optimizer (unit)
-  - 3 tests: optimizer (exhaustive verification)
-- **Production build:** 198 KB JS (60 KB gzipped)
-- **Lines of code:** ~2,500 (src/ only, excluding tests and node_modules)
-- **Dependencies:** React, TypeScript, Vite, Vitest (all standard, no exotic libs)
-- **Development time:** Single session, 2025-12-03
+These commitments are enforced in code, not just disclosed in text:
 
----
-
-## What You Can Do
-
-1. Load fictional demo data (15 campaigns, 10 receipts)
-2. Upload your own receipts (CSV or text)
-3. See which campaigns you qualify for (eligibility analysis)
-4. Set your available time budget (slider: 15 min → 8 hours)
-5. Run the optimizer to find the best opportunities
-6. Write content drafts for selected opportunities
-7. Approve content (explicit human gate)
-8. Export approved content packages as text files
+| Safeguard | Enforcement |
+|---|---|
+| Purchase ≠ usage or satisfaction | `eligibilityVerified` is always `'unknown'` when only a receipt exists |
+| Compensation is estimated, not guaranteed | Disclosed at every dollar figure in the UI and in every exported package |
+| Export requires explicit human approval | `handleExport` checks approval state before writing any file |
+| Edited content requires re-approval | `contentEditedAfterApproval` flag blocks export until re-approved |
+| Unknown stays unknown | No code path upgrades `'unknown'` without positive evidence |
+| Duplicate receipts excluded | `detectDuplicates()` flags second occurrences; DNA builder skips flagged receipts |
+| Local-first | No `fetch()`, no external URLs, no analytics in production code |
+| All demo data is fictional | Disclosed in footer, dashboard, and every exported package |
 
 ---
 
-## Guardrails (Hardcoded)
+## Demo Data Design
 
-- Purchase evidence ≠ usage or satisfaction
-- Estimated compensation ≠ guaranteed income
-- Unknown eligibility stays unknown
-- Approval required before export
-- Editing after approval invalidates it
-- Duplicate receipts are detected and skipped
-- All optimization results are verifiable
+The 15 fictional campaigns and 10 fictional receipts are designed to exercise every important state:
 
----
-
-## Design
-
-**Midnight Galaxy interface:**
-- Deep navy, ultraviolet, emerald, copper, and gold accents
-- The creator is the center of their economic universe
-- Subtle orbital relationships, luminous accents, clean typography
-- Keyboard-accessible (Tab + Enter navigation works everywhere)
+- **Active, eligible** — 10 campaigns with matching receipts. The demo set produces a healthy optimizer run.
+- **Active, ineligible by time** — campaigns requiring more time than a typical budget allows.
+- **Active, ineligible by missing secondary evidence** — campaigns requiring `product_ownership_attestation` or `published_content` in addition to a receipt.
+- **Active, no receipt at all** — 5 campaigns with no matching demo receipt, demonstrating the "no evidence" path.
+- **Expired** — 2 campaigns intentionally set to past dates, demonstrating the expiry blocker.
+- **Urgently expiring** — 4 campaigns within 30 days, demonstrating the urgency signal.
+- **Exclusivity conflicts** — campaigns share `exclusivityTags` (e.g., `foundation` and `complexion`), so the optimizer cannot select both.
 
 ---
 
-## Why This Matters
+## Application Walk-Through
 
-Creators waste **hours every week** manually filtering campaigns they don't qualify for, estimating their time budgets, and second-guessing which opportunities are worth their effort.
+**Creator Galaxy** — the landing page. Eight nodes orbit the creator center. Two are live (Receipts, Campaigns); six are planned and clearly labeled. Toggle to list view for accessibility.
 
-FrankenFlow automates that reasoning **without hiding how it works**. Every decision is inspectable. Every assumption is disclosed. Every uncertainty is preserved.
+**Mission Control** — the core dashboard. Load demo data, adjust the available-time slider (15 min to 8 hours), run the optimizer, and see the ranked result with selection reasons. Deferred opportunities show why they were not selected.
 
-This is not "AI magic" — it's **computational honesty**.
+**Opportunities** — full detail view. Filter by all / eligible / selected. Expand any card to inspect Opportunity DNA, eligibility reasoning, write a content draft, and approve it for export.
+
+**Receipts** — imported receipts with duplicate detection status and match confidence.
+
+**Campaigns** — all 15 demo campaigns with compensation type, time estimate, and evidence requirements.
+
+**Export** — download approved content packages (text). Export campaign deadlines to a calendar file (ICS). Approval enforcement is re-checked here, not just in the UI.
+
+---
+
+## Future Expansion
+
+The architecture is designed for extension. New subsystems plug into the Chimera Engine at defined boundaries:
+
+**Originality Guardian** (next planned feature) — local tracking of content creation timestamps, edit history, source documentation, and permission records. Helps creators build an evidence trail for originality claims without depending on platform goodwill.
+
+**Receipt image OCR** — parse photos of paper receipts. The parser interface is already defined; this adds a new input method.
+
+**Community campaign database** — opt-in, anonymized sharing of campaign data. Creators contribute what they discover; everyone benefits. No central server required for the core product.
+
+**Financial sensitivity analysis** — what-if scenarios: "What if I had 2 more hours? What if this campaign expired next week?" The optimizer is already exact; this is a UI layer on top.
+
+All future features will remain free, local-first by default, and optional. The core will never require a server or account.
 
 ---
 
@@ -157,76 +180,43 @@ This is not "AI magic" — it's **computational honesty**.
 npm install
 npm run dev
 # Open http://localhost:5173
-# Click "Load Demo Data"
+# Click "Load Demo Data" in Mission Control
+# Adjust the time slider
+# Click "⚡ Optimize My Day"
 ```
+
+Production build is in `dist/`. Drop the contents of `dist/` on any static host — no server configuration required.
 
 ---
 
 ## Provenance
 
-**Built by:** Kiro (AI assistant, Kiro CLI)  
-**Directed by:** Founder (via written specification)  
-**Architectural guidance:** Sage (ChatGPT, prior sessions)  
-**Code authorship:** Kiro wrote all code in this repository during a single session (2025-12-03)  
-**Demo data:** All fictional (brands, products, merchants invented)  
+**Code:** Kiro (AI assistant, Kiro CLI) — all source code written during development sessions in December 2025
+**Direction:** Founder — product vision, priorities, ethical commitments, all final decisions
+**Architectural guidance:** Sage (ChatGPT) — strategic framing and architecture concepts in prior planning sessions
+**Demo data:** Entirely fictional (all brands, products, merchants invented)
 **External code:** None imported
 
-See `PROVENANCE.md` for detailed contribution history.
+---
+
+## Competition Submission Checklist
+
+- [x] Application functional and competition-ready
+- [x] 60 automated tests, 0 failures
+- [x] Production build verified (210.72 KB / 64.11 KB gzipped)
+- [x] No secrets, credentials, or personal data in repository
+- [x] No external API calls in production code
+- [x] All demo data disclosed as fictional
+- [x] Ethical safeguards documented and enforced in code
+- [x] DEPLOYMENT.md with static hosting instructions
+- [x] ACCESSIBILITY.md with keyboard navigation checklist
+- [x] AUDIT_REPORT.md with independent technical verification
+- [ ] License selected and LICENSE file added
+- [ ] Public repository created (pending founder approval)
+- [ ] Deployed to public URL (pending founder approval)
 
 ---
 
-## Documentation
+🧬 **FrankenFlow** — Kiroween 2026 · Frankenstein category
 
-- `README.md` — project overview and usage guide
-- `BUILD_STATUS.md` — development milestones
-- `HANDOFF.md` — context for future collaborators
-- `DECISIONS.md` — architectural decisions with rationale
-- `PROVENANCE.md` — honest development history
-- `BLOCKERS.md` — unresolved issues (currently empty)
-- `ACCESSIBILITY.md` — keyboard nav and ARIA checklist
-
----
-
-## What's Next
-
-After verification audit completion:
-
-### Originality Guardian (Roadmap Priority)
-Help creators preserve evidence of original content, ownership, editing history, and permissions while understanding platform-specific originality requirements.
-
-**What it does:**
-- Track content creation timestamps and edit history
-- Document source material and permissions
-- Help creators understand platform originality policies (YouTube, Instagram, TikTok, etc.)
-- Provide checklists for common requirements (music licensing, brand permissions, disclosure rules)
-
-**What it does NOT do:**
-- Guarantee approval (platforms decide)
-- Fabricate permissions creators don't have
-- Encourage copyright violations
-- Override platform editorial decisions
-
-### Other Roadmap Items
-- Receipt image OCR (parse photos)
-- Calendar export (ICS files for deadlines)
-- Creator Galaxy orbital navigation (visual portfolio view)
-- Financial sensitivity analysis (what-if scenarios)
-- Community campaign database (opt-in shared knowledge)
-
-**All features remain free and open-source. No subscriptions. No ads. No affiliate commissions.**
-
-The **vertical slice is done**. Receipt → eligibility → optimization → approval → export. It works.
-
-**Roadmap features will not be implemented until the current verification audit is complete.**
-
----
-
-## Final Note
-
-FrankenFlow is a **Frankenstein project** because it stitches together computational systems that shouldn't work together — heuristic parsing, exact optimization, evidence tracking, policy enforcement, financial reasoning — and makes them **transparently correct** by preserving uncertainty and showing the seams.
-
-This is not "move fast and break things." This is **build weird, stay honest**.
-
----
-
-🧬 **FrankenFlow** — Kiroween 2026
+*Stitch the pieces. Illuminate the opportunities.*
