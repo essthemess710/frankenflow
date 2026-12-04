@@ -76,3 +76,10 @@ h1, h2, h3, h4, h5, h6 {
   outline: 2px solid var(--color-ultraviolet-bright);
   outline-offset: 2px;
 }
+
+/* Mobile responsiveness */
+@media (max-width: 640px) {
+  .main-content {
+    padding: 16px 12px !important;
+  }
+}

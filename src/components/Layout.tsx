@@ -1,15 +1,15 @@
 import React from 'react'
 import type { AppTab } from '../types'
 
-type NavItem = { id: AppTab; label: string; emoji: string }
+type NavItem = { id: AppTab; label: string; emoji: string; subtitle: string }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: 'galaxy', label: 'Galaxy', emoji: '🌌' },
-  { id: 'dashboard', label: 'Mission Control', emoji: '⚡' },
-  { id: 'opportunities', label: 'Opportunities', emoji: '🔬' },
-  { id: 'receipts',  label: 'Receipts',       emoji: '🧾' },
-  { id: 'campaigns', label: 'Campaigns',       emoji: '📡' },
-  { id: 'export',   label: 'Export',          emoji: '📦' },
+  { id: 'galaxy',      label: 'Galaxy',          emoji: '🌌', subtitle: 'Home' },
+  { id: 'dashboard',   label: 'Mission Control',  emoji: '⚡', subtitle: 'Optimize your day' },
+  { id: 'opportunities', label: 'Opportunities',  emoji: '🔬', subtitle: 'Eligibility & drafts' },
+  { id: 'receipts',    label: 'Receipts',         emoji: '🧾', subtitle: 'Upload purchases' },
+  { id: 'campaigns',   label: 'Campaigns',        emoji: '📡', subtitle: 'Browse campaigns' },
+  { id: 'export',      label: 'Export',           emoji: '📦', subtitle: 'Download packages' },
 ]
 
 type LayoutProps = {
@@ -31,55 +31,59 @@ export function Layout({ activeTab, onTabChange, children }: LayoutProps) {
         gap: '24px',
         flexWrap: 'wrap',
       }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px' }}>
-          <span style={{ fontSize: '1.6rem', lineHeight: 1 }}>⚡</span>
-          <div>
-            <div style={{
-              fontSize: '1.3rem',
-              fontWeight: 700,
-              background: 'linear-gradient(90deg, #a78bfa, #34d399)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              letterSpacing: '-0.02em',
-            }}>
-              FrankenFlow
-            </div>
-            <div style={{ fontSize: '0.76rem', color: '#9ca3af', letterSpacing: '0.08em' }}>
-              STITCH THE PIECES · ILLUMINATE THE OPPORTUNITIES
-            </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <img src="/logo.svg" alt="FrankenFlow" style={{ height: '32px', width: 'auto' }} />
+          <div style={{ fontSize: '0.76rem', color: '#9ca3af', letterSpacing: '0.08em' }}>
+            STITCH THE PIECES · ILLUMINATE THE OPPORTUNITIES
           </div>
         </div>
 
         {/* Nav */}
         <nav style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }} role="navigation" aria-label="Main navigation">
-          {NAV_ITEMS.map(item => (
-            <button
-              key={item.id}
-              onClick={() => onTabChange(item.id)}
-              aria-current={activeTab === item.id ? 'page' : undefined}
-              style={{
-                padding: '8px 16px',
-                borderRadius: '20px',
-                fontSize: '0.9rem',
-                fontWeight: activeTab === item.id ? 600 : 500,
-                color: activeTab === item.id ? '#fcd34d' : '#d1d5db',
-                background: activeTab === item.id
-                  ? 'rgba(139, 92, 246, 0.2)'
-                  : 'transparent',
-                border: activeTab === item.id
-                  ? '1px solid rgba(139, 92, 246, 0.5)'
-                  : '1px solid transparent',
-                transition: 'all 0.15s ease',
-              }}
-            >
-              {item.emoji} {item.label}
-            </button>
-          ))}
+          {NAV_ITEMS.map(item => {
+            const isActive = activeTab === item.id
+            return (
+              <button
+                key={item.id}
+                onClick={() => onTabChange(item.id)}
+                aria-current={isActive ? 'page' : undefined}
+                style={{
+                  padding: '6px 14px',
+                  borderRadius: '20px',
+                  fontSize: '0.9rem',
+                  fontWeight: isActive ? 600 : 500,
+                  color: isActive ? '#fcd34d' : '#d1d5db',
+                  background: isActive
+                    ? 'rgba(139, 92, 246, 0.2)'
+                    : 'transparent',
+                  border: isActive
+                    ? '1px solid rgba(139, 92, 246, 0.5)'
+                    : '1px solid transparent',
+                  transition: 'all 0.15s ease',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: '1px',
+                  boxShadow: isActive ? 'inset 0 -2px 0 #a3e635' : 'none',
+                }}
+              >
+                <span>{item.emoji} {item.label}</span>
+                <span style={{
+                  fontSize: '0.65rem',
+                  fontWeight: 400,
+                  color: isActive ? '#a3e635' : '#6b7280',
+                  letterSpacing: '0.02em',
+                }}>
+                  {item.subtitle}
+                </span>
+              </button>
+            )
+          })}
         </nav>
       </header>
 
       {/* Main content */}
-      <main style={{ flex: 1, padding: '32px 24px', maxWidth: '1400px', width: '100%', margin: '0 auto' }}>
+      <main className="main-content" style={{ flex: 1, padding: '32px 24px', maxWidth: '1400px', width: '100%', margin: '0 auto' }}>
         {children}
       </main>
 
