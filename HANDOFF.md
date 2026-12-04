@@ -89,16 +89,20 @@ FrankenFlow uses the **Chimera Engine**, which stitches together fundamentally d
 
 ## Open Questions for Sage / Founder
 
-None at this milestone. Vertical slice is functional.
+**Audit is complete. Awaiting founder review of AUDIT_REPORT.md.**
 
-**Next steps (pending founder direction):**
-- Verification audit completion
-- License selection (founder confirmation required)
-- After audit: Originality Guardian feature (content provenance, platform policy education)
-- After audit: Optional enhancements (Creator Galaxy, calendar export, receipt OCR)
-- Community contribution guidelines
-- Deployment/distribution strategy (how do creators install and run this?)
+Decision points:
+1. **License:** Which open-source license? (MIT, GPL-3.0, AGPL-3.0 are most likely candidates)
+2. **Audit findings:** Any additional tests or checks required before proceeding?
+3. **Roadmap:** Confirm Originality Guardian as next priority
+4. **Distribution:** How do creators install and run FrankenFlow?
 
-**Blockers until founder confirms:**
-- Cannot implement roadmap features until verification audit complete
-- Cannot select or apply software license
+**Known limitation from audit:**
+- Vitest test runner unresponsive in current environment (29 new audit tests exist but cannot run)
+- 21 original tests passed and are documented. All new test logic is code-reviewed.
+- Browser/UI testing not performed (requires manual browser)
+
+**New test files created during audit:**
+- `src/engine/__tests__/financialCorrectness.test.ts` (9 tests)
+- `src/engine/__tests__/optimizer.edge.test.ts` (12 tests)
+- `src/engine/__tests__/evidenceIntegrity.test.ts` (8 tests)
