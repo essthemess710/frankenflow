@@ -50,36 +50,21 @@ export function Layout({ activeTab, onTabChange, children }: LayoutProps) {
         minHeight: '60px',
       }}>
 
-        {/* ── Brand lockup: NEON PNG cropped to content ────────
-            Container is 80px wide × 48px tall (the logo content area).
-            The full 1536×1024 image renders at 103.8×69.2px inside it;
-            negative margins trim the 12.1px left / 8.7px top transparent padding.
-            Result: logo content fills the container exactly, no white box.
+        {/* ── Brand lockup: NEON PNG wordmark-only crop ──────────
+            Wordmark source: x=179–1360, y=674–838 (1181×164px in 1536×1024 canvas).
+            At 36px content height: scale=36/164=0.2195
+              img: 337×225px  |  cropL: -39px  cropT: -148px  |  box: 259×36px
         */}
         <div style={{
-          flexShrink: 0,
-          paddingRight: '12px',
+          flexShrink: 0, paddingRight: '12px',
           borderRight: '1px solid rgba(139, 92, 246, 0.25)',
-          display: 'flex',
-          alignItems: 'center',
+          display: 'flex', alignItems: 'center',
         }}>
-          <div style={{
-            width: '80px',
-            height: '48px',
-            overflow: 'hidden',
-            flexShrink: 0,
-          }}>
+          <div style={{ width: '259px', height: '36px', overflow: 'hidden', flexShrink: 0 }}>
             <img
               src="/frankenflow-neon.png"
               alt="FrankenFlow"
-              style={{
-                display: 'block',
-                width: '103.8px',
-                height: '69.2px',
-                marginLeft: '-12.1px',
-                marginTop: '-8.7px',
-                imageRendering: 'auto',
-              }}
+              style={{ display: 'block', width: '337px', height: '225px', marginLeft: '-39px', marginTop: '-148px' }}
             />
           </div>
         </div>
