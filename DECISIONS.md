@@ -20,6 +20,14 @@ Records architectural and significant technical decisions, the alternatives cons
 **Rationale:** Supports transparent multi-AI collaboration. Each document has a focused scope, reducing cognitive overhead when any team member needs to locate information quickly.  
 **Alternatives considered:** Single combined STATUS.md — rejected because it conflates different concerns (progress tracking, historical record, blockers).
 
+### DEC-001a — Free and open-source mission
+**Date:** 2025-12-04  
+**Status:** Accepted  
+**Decision:** FrankenFlow is a free, open-source, human-centered platform. No subscriptions, ads, affiliate commissions, or data selling. Core functionality remains free.  
+**Rationale:** Opportunity intelligence should be a public good. Surveillance-financed or rent-seeking models conflict with creator autonomy and privacy. Local-first design eliminates infrastructure costs, removing pressure to monetize users.  
+**Philosophy:** Create more value. Consume less. Built for people, not platforms.  
+**License:** Not yet selected — founder will confirm an appropriate open-source license that protects creator privacy and autonomy while encouraging community contributions.
+
 ---
 
 ### DEC-002 — Exact DP knapsack for time-budget optimization
@@ -48,3 +56,11 @@ Records architectural and significant technical decisions, the alternatives cons
 **Status:** Accepted  
 **Decision:** The export function (`handleExport` in ExportView) performs a programmatic eligibility check before generating a package. The UI approval gate is redundant on purpose — the check lives in the logic, not only the layout.  
 **Rationale:** Prevents bypassing the approval requirement by editing DOM state or calling the function directly.
+
+### DEC-006 — Originality Guardian roadmap priority
+**Date:** 2025-12-04  
+**Status:** Accepted  
+**Decision:** Add Originality Guardian as a roadmap feature to help creators preserve evidence of original content, ownership, editing history, and permissions while understanding platform-specific originality requirements.  
+**Rationale:** Creators need help understanding platform policies and documenting their compliance without fabricating evidence or guaranteeing approval. The Guardian educates and documents — it does not manipulate or override platform decisions.  
+**Key principle:** We help creators understand requirements. We never guarantee approval or claim to override editorial decisions.  
+**Implementation blocker:** Cannot implement until verification audit is complete.

@@ -23,11 +23,23 @@ This document provides context for AI collaborators and team members joining or 
 
 ## Project Overview
 
-**FrankenFlow** is a local-first creator opportunity intelligence engine built for Kiroween 2026 (Frankenstein category).
+**FrankenFlow** is a free, open-source, local-first creator opportunity intelligence platform built for Kiroween 2026 (Frankenstein category).
 
 **Slogan:** Stitch the pieces. Illuminate the opportunities.
 
-**Mission:** Answer the question: "Based on what I already own, what media I already have, what opportunities I qualify for, and how much time I have available, what is the most financially valuable use of my time today?"
+**Philosophy:** Create more value. Consume less. Built for people, not platforms.
+
+**Mission:** Democratize access to opportunity intelligence without extracting revenue, selling data, or pushing unnecessary purchases.
+
+**Core Question:** "Based on what I already own, what media I already have, what opportunities I qualify for, and how much time I have available, what is the most financially valuable use of my time today?"
+
+### Why We Exist
+
+Not to extract revenue from creators. Not to sell their data. Not to manipulate platform algorithms.
+
+FrankenFlow helps creators make smarter decisions with what they already own, while preserving their privacy, creativity, and autonomy.
+
+**We do not guarantee monetization approval or claim to override platform decisions.** FrankenFlow provides intelligence. Platforms make final decisions.
 
 ---
 
@@ -80,6 +92,13 @@ FrankenFlow uses the **Chimera Engine**, which stitches together fundamentally d
 None at this milestone. Vertical slice is functional.
 
 **Next steps (pending founder direction):**
-- Optional enhancements (Phase 5): Creator Galaxy navigation, calendar export, receipt image OCR
-- README.md content and submission format
-- Any design or messaging refinements
+- Verification audit completion
+- License selection (founder confirmation required)
+- After audit: Originality Guardian feature (content provenance, platform policy education)
+- After audit: Optional enhancements (Creator Galaxy, calendar export, receipt OCR)
+- Community contribution guidelines
+- Deployment/distribution strategy (how do creators install and run this?)
+
+**Blockers until founder confirms:**
+- Cannot implement roadmap features until verification audit complete
+- Cannot select or apply software license

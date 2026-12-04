@@ -8,11 +8,30 @@
 
 ## What It Is
 
-FrankenFlow is a local-first creator opportunity intelligence engine that answers:
+FrankenFlow is a **free, open-source, local-first** creator opportunity intelligence platform that answers:
 
 > "Based on what I already own, what media I already have, what opportunities I qualify for, and how much time I have available, what is the most financially valuable use of my time today?"
 
+**Built for people, not platforms.**
+
 It **stitches together** six fundamentally different computational systems (perception, evidence, authenticity, policy, economics, optimization) into a **Chimera Engine** that reasons with **deterministic correctness** where possible and **explicit uncertainty** where not.
+
+### Our Purpose
+
+**Democratize access to opportunity intelligence** — not to extract revenue from creators, sell their data, or push unnecessary purchases.
+
+FrankenFlow helps creators make smarter decisions with what they already own, while preserving their privacy, creativity, and autonomy.
+
+**Core principles:**
+- Free access to core functionality
+- No mandatory subscriptions, ads, or affiliate commissions
+- No selling personal information
+- No encouraging unnecessary purchases
+- Prioritize resources creators already possess
+- Transparent, inspectable decision-making
+- Local-first privacy
+
+**Guiding philosophy:** _Create more value. Consume less._
 
 ---
 
@@ -168,16 +187,37 @@ See `PROVENANCE.md` for detailed contribution history.
 
 ---
 
-## What's Next (If This Wins)
+## What's Next
 
-Phase 5 optional enhancements:
+After verification audit completion:
+
+### Originality Guardian (Roadmap Priority)
+Help creators preserve evidence of original content, ownership, editing history, and permissions while understanding platform-specific originality requirements.
+
+**What it does:**
+- Track content creation timestamps and edit history
+- Document source material and permissions
+- Help creators understand platform originality policies (YouTube, Instagram, TikTok, etc.)
+- Provide checklists for common requirements (music licensing, brand permissions, disclosure rules)
+
+**What it does NOT do:**
+- Guarantee approval (platforms decide)
+- Fabricate permissions creators don't have
+- Encourage copyright violations
+- Override platform editorial decisions
+
+### Other Roadmap Items
+- Receipt image OCR (parse photos)
+- Calendar export (ICS files for deadlines)
 - Creator Galaxy orbital navigation (visual portfolio view)
-- Calendar export (ICS files for content deadlines)
-- Receipt image OCR (parse photos, not just text)
 - Financial sensitivity analysis (what-if scenarios)
-- Approval workflow logs (audit trail)
+- Community campaign database (opt-in shared knowledge)
 
-But the **vertical slice is done**. Receipt → eligibility → optimization → approval → export. It works.
+**All features remain free and open-source. No subscriptions. No ads. No affiliate commissions.**
+
+The **vertical slice is done**. Receipt → eligibility → optimization → approval → export. It works.
+
+**Roadmap features will not be implemented until the current verification audit is complete.**
 
 ---
 

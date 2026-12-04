@@ -2,7 +2,9 @@
 
 **Stitch the pieces. Illuminate the opportunities.**
 
-FrankenFlow is a local-first creator opportunity intelligence engine built for **Kiroween 2026** (Frankenstein category).
+A free, open-source, local-first creator opportunity intelligence platform built for **Kiroween 2026** (Frankenstein category).
+
+**Built for people, not platforms.**
 
 ---
 
@@ -13,6 +15,31 @@ Creators face an overwhelming question every day:
 > _"Based on what I already own, what media I already have, what opportunities I qualify for, and how much time I have available, what is the most financially valuable use of my time **today**?"_
 
 FrankenFlow answers that question with **evidence-based reasoning**, **deterministic optimization**, and **radical transparency** about what it knows and what it doesn't.
+
+### Our Purpose
+
+**Democratize access to opportunity intelligence.**  
+Not to extract revenue from creators. Not to sell their data. Not to push unnecessary purchases.
+
+FrankenFlow helps creators make smarter decisions with what they already own, while preserving their privacy, creativity, and autonomy.
+
+**Core Principles:**
+
+- Free access to core functionality
+- No mandatory subscriptions
+- No advertising or affiliate commission deductions
+- No selling personal information
+- No encouragement of unnecessary purchases
+- Prioritize resources creators already possess
+- Protect human creativity and authentic expression
+- Preserve transparent, inspectable decision-making
+- Maintain local-first privacy
+- Minimize infrastructure and operating expenses
+- Encourage community contributions and shared knowledge
+
+**Guiding Philosophy:**
+
+> _Create more value. Consume less._
 
 ---
 
@@ -117,15 +144,51 @@ All optimization results are **independently verified** via exhaustive brute-for
 
 ## What's NOT Here (By Design)
 
-- No server-side logic
-- No authentication (local-first = you are always "you")
+- No server-side logic (local-first)
+- No authentication (you are always "you")
 - No external paid APIs
-- No receipt image OCR (parser expects CSV/text)
+- No advertising or affiliate links
+- No selling your data
+- No subscription walls
+- No encouragement of unnecessary purchases
+- No receipt image OCR (parser expects CSV/text — planned for future)
 - No real brand integrations (all demo data is fictional)
-- No calendar export (Phase 5 optional enhancement)
-- No "Creator Galaxy" visualization (Phase 5 optional enhancement)
+- No calendar export (roadmap item)
+- No "Creator Galaxy" visualization (roadmap item)
 
-If this wins, the founder can build those. The **vertical slice** is what matters for Kiroween 2026.
+**We do not guarantee monetization approval or claim that this software can override platform decisions.**  
+FrankenFlow provides intelligence. Platforms make final decisions. Always read and comply with platform-specific originality, disclosure, and content policies.
+
+---
+
+## Future Roadmap
+
+After verification audit completion, planned enhancements:
+
+### Originality Guardian
+Help creators preserve evidence of original content, ownership, editing history, and permissions while understanding platform-specific originality requirements.
+
+**What it does:**
+- Track content creation timestamps and edit history
+- Document source material and permissions
+- Help creators understand platform-specific originality policies (YouTube, Instagram, TikTok, etc.)
+- Provide checklists for common originality requirements (music licensing, brand permissions, disclosure rules)
+- **Never guarantee approval** — only help creators understand and document requirements
+
+**What it does NOT do:**
+- Override platform decisions
+- Fabricate permissions you don't have
+- Encourage copyright violations
+- Claim to know what platforms will approve
+
+### Other Roadmap Items
+- Receipt image OCR (parse photos)
+- Calendar export (ICS files for deadlines)
+- Creator Galaxy orbital navigation (visual portfolio view)
+- Financial sensitivity analysis (what-if scenarios)
+- Community campaign database (opt-in shared knowledge)
+
+**All features remain free and open-source.**
 
 ---
 
@@ -152,7 +215,13 @@ Read the docs:
 
 ## License
 
-No license selected yet. Awaiting founder approval before choosing one.
+**Not yet selected.** The founder will choose an appropriate open-source license that ensures:
+- Free access to core functionality
+- Community contributions are encouraged
+- Commercial exploitation restrictions (if applicable)
+- Protection of creator privacy and autonomy
+
+License selection pending founder confirmation.
 
 ---
 
