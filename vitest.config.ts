@@ -5,11 +5,8 @@ export default defineConfig({
     environment: 'node',
     globals: true,
     pool: 'forks',
-    poolOptions: {
-      forks: {
-        singleFork: true,
-      },
-    },
+    maxWorkers: 1,
+    isolate: false,
     testTimeout: 10000,
     hookTimeout: 10000,
   },
