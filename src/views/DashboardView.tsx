@@ -27,6 +27,17 @@ export function DashboardView({ store }: Props) {
   const selected = opportunities.filter(o => o.selected)
   const totalTime = selected.reduce((s, o) => s + o.estimatedMinutes, 0)
 
+  // Separate cash from product credits
+  const totalCashCents = selected
+    .filter(o => o.campaign.compensationType === 'flat_fee')
+    .reduce((s, o) => s + o.campaign.estimatedCompensationCents, 0)
+  const totalCreditsCents = selected
+    .filter(o => o.campaign.compensationType === 'product_credit')
+    .reduce((s, o) => s + o.campaign.estimatedCompensationCents, 0)
+  const totalRevShareCents = selected
+    .filter(o => o.campaign.compensationType === 'revenue_share_estimate')
+    .reduce((s, o) => s + o.campaign.estimatedCompensationCents, 0)
+
   const hasDemoData = receipts.some(r => r.id.startsWith('rcpt-00'))
 
   return (
@@ -50,7 +61,8 @@ export function DashboardView({ store }: Props) {
           <div style={{ fontSize: '3.5rem', marginBottom: '16px' }}>⚡</div>
           <h2 style={{ color: '#a3e635', marginBottom: '12px', fontSize: '1.5rem', fontWeight: 700 }}>Load Demo Data</h2>
           <p style={{ color: '#d1d5db', marginBottom: '24px', maxWidth: '540px', margin: '0 auto 24px', fontSize: '1rem', lineHeight: 1.6 }}>
-            Try FrankenFlow with 15 fictional campaigns and 10 demo receipts. See the full experience in action.
+            See the full workflow in 30 seconds: 15 fictional campaigns, 10 demo receipts,
+            real eligibility analysis and time-budget optimization — all running locally in your browser.
           </p>
           <Button onClick={loadDemoData} disabled={isLoading} aria-label="Load fictional demo data" style={{ background: 'linear-gradient(135deg, #a3e635, #84cc16)', color: '#1a1f3a', padding: '14px 40px', fontSize: '1.05rem', fontWeight: 700 }}>
             {isLoading ? 'Loading…' : '✨ Load Demo Data'}
@@ -65,7 +77,36 @@ export function DashboardView({ store }: Props) {
       {receipts.length > 0 && (
         <>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
-            <StatCard label="Potential Revenue" value={formatCents(selected.reduce((s, o) => s + o.campaign.estimatedCompensationCents, 0))} sub="estimated, not guaranteed" glow="gold" highlight />
+            <Card glow="gold" style={{ padding: '20px', background: 'linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(217, 119, 6, 0.12))' }}>
+              <div style={{ fontSize: '0.78rem', color: '#d1d5db', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px', fontWeight: 500 }}>Estimated Revenue</div>
+              <div style={{ fontSize: '1.6rem', fontWeight: 700, color: '#fcd34d', marginBottom: '6px' }}>
+                {formatCents(totalCashCents + totalCreditsCents + totalRevShareCents)}
+              </div>
+              {/* Cash / credits breakdown */}
+              {(totalCashCents > 0 || totalCreditsCents > 0 || totalRevShareCents > 0) && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                  {totalCashCents > 0 && (
+                    <div style={{ fontSize: '0.74rem', color: '#a3e635', display: 'flex', justifyContent: 'space-between' }}>
+                      <span>💵 Cash fees</span><span>{formatCents(totalCashCents)}</span>
+                    </div>
+                  )}
+                  {totalCreditsCents > 0 && (
+                    <div style={{ fontSize: '0.74rem', color: '#d4a5ff', display: 'flex', justifyContent: 'space-between' }}>
+                      <span>🎁 Product credits</span><span>{formatCents(totalCreditsCents)}</span>
+                    </div>
+                  )}
+                  {totalRevShareCents > 0 && (
+                    <div style={{ fontSize: '0.74rem', color: '#fbbf24', display: 'flex', justifyContent: 'space-between' }}>
+                      <span>📈 Rev-share est.</span><span>{formatCents(totalRevShareCents)}</span>
+                    </div>
+                  )}
+                  <div style={{ fontSize: '0.68rem', color: '#6b7280', marginTop: '2px' }}>not guaranteed income</div>
+                </div>
+              )}
+              {totalCashCents + totalCreditsCents + totalRevShareCents === 0 && (
+                <div style={{ fontSize: '0.78rem', color: '#9ca3af' }}>not guaranteed income</div>
+              )}
+            </Card>
             <StatCard label="Selected Tasks" value={selected.length.toString()} sub={`from ${eligible.length} eligible`} glow="emerald" />
             <StatCard label="Production Time" value={formatMinutes(totalTime)} sub={`of ${formatMinutes(availableMinutes)} available`} glow="violet" />
             <StatCard label="Remaining Time" value={formatMinutes(Math.max(0, availableMinutes - totalTime))} sub="after selected tasks" glow="copper" />
@@ -124,7 +165,11 @@ export function DashboardView({ store }: Props) {
                 🎯 Your Optimized Missions
               </h2>
               <p style={{ fontSize: '0.92rem', color: '#d1d5db', marginBottom: '14px' }}>
-                {selected.length} task{selected.length === 1 ? '' : 's'} selected · {formatMinutes(totalTime)} total · {formatCents(selected.reduce((s, o) => s + o.campaign.estimatedCompensationCents, 0))} est. revenue (not guaranteed)
+                {selected.length} task{selected.length === 1 ? '' : 's'} selected · {formatMinutes(totalTime)} total
+                {totalCashCents > 0 && ` · ${formatCents(totalCashCents)} cash`}
+                {totalCreditsCents > 0 && ` · ${formatCents(totalCreditsCents)} product credits`}
+                {totalRevShareCents > 0 && ` · ${formatCents(totalRevShareCents)} rev-share est.`}
+                {' '}(not guaranteed income)
               </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {selected.map((opp, i) => (
@@ -223,6 +268,9 @@ function OpportunityRow({ opp, rank, onSelect }: { opp: { campaign: { brand: str
         </div>
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
           <Badge color="gold">{formatCents(opp.campaign.estimatedCompensationCents)}</Badge>
+          {opp.campaign.compensationType === 'flat_fee' && <Badge color="emerald">💵 Cash</Badge>}
+          {opp.campaign.compensationType === 'product_credit' && <Badge color="violet">🎁 Credit</Badge>}
+          {opp.campaign.compensationType === 'revenue_share_estimate' && <Badge color="copper">📈 Rev-share</Badge>}
           <Badge color="violet">{formatMinutes(opp.campaign.estimatedTotalMinutes)}</Badge>
           {isApproved && <Badge color="emerald">✓ Approved</Badge>}
           {opp.approvedAt && opp.contentEditedAfterApproval && <Badge color="copper">Re-approval needed</Badge>}
