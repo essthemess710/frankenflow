@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { AppState } from '../store/useAppStore'
 import type { Opportunity } from '../types'
 import { Card, Badge, Button } from '../components/Card'
+import { generateICS, type CalendarEvent } from '../utils/calendarExport'
 
 // ============================================================
 // Export View
@@ -19,6 +20,29 @@ export function ExportView({ store }: Props) {
   const { opportunities, updateOpportunity } = store
   const [exported, setExported] = useState<string[]>([])
   const [confirmingId, setConfirmingId] = useState<string | null>(null)
+
+  function handleCalendarExport() {
+    const events: CalendarEvent[] = approved.map(opp => {
+      const expiresDate = new Date(opp.campaign.expiresAt)
+      const startDate = new Date(expiresDate)
+      startDate.setDate(startDate.getDate() - 7) // 1 week before expiry
+      return {
+        title: `Create: ${opp.campaign.headline}`,
+        description: `${opp.campaign.brand} - ${opp.campaign.productName}\\n\\nTasks: ${opp.campaign.contentTasks.map(t => t.deliverables).join('; ')}\\n\\nExpires: ${opp.campaign.expiresAt}`,
+        startDate,
+        endDate: expiresDate,
+        location: 'FrankenFlow',
+      }
+    })
+
+    if (events.length === 0) {
+      alert('No approved opportunities to export to calendar.')
+      return
+    }
+
+    const ics = generateICS(events)
+    downloadTextFile('frankenflow-calendar.ics', ics)
+  }
 
   // Only show approved, non-re-approval-needed opportunities
   const approved = opportunities.filter(
@@ -72,10 +96,19 @@ export function ExportView({ store }: Props) {
 
       {/* Disclaimer */}
       <Card style={{ padding: '14px 18px', borderColor: 'rgba(251,191,36,0.3)' }}>
-        <p style={{ fontSize: '0.82rem', color: '#9ca3af' }}>
-          <strong style={{ color: '#fcd34d' }}>⚠ Important:</strong>{' '}
-          Estimated compensation figures are not guaranteed income. A purchase does not prove product usage, satisfaction, or quality. All demo data is fictional. Only export content you personally wrote and can honestly stand behind.
-        </p>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+          <div style={{ flex: 1 }}>
+            <p style={{ fontSize: '0.82rem', color: '#9ca3af' }}>
+              <strong style={{ color: '#fcd34d' }}>⚠ Important:</strong>{' '}
+              Estimated compensation figures are not guaranteed income. A purchase does not prove product usage, satisfaction, or quality. All demo data is fictional. Only export content you personally wrote and can honestly stand behind.
+            </p>
+          </div>
+          {approved.length > 0 && (
+            <Button variant="secondary" onClick={handleCalendarExport} aria-label="Export deadlines to calendar">
+              📅 Export to Calendar
+            </Button>
+          )}
+        </div>
       </Card>
 
       {/* Approved and ready */}
