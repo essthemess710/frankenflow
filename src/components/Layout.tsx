@@ -1,6 +1,22 @@
 import React from 'react'
 import type { AppTab } from '../types'
 
+// ── NEON logo geometry (measured with Pillow/numpy) ──────────
+// frankenflow-neon.png: 1536×1024 canvas, genuine alpha 0–254.
+// Content bounding box: x=179–1360, y=128–838 (1181×710px of logo).
+// Mascot-only portion: x=179–769 (590px wide).
+//
+// Rendering technique: overflow:hidden container at content size,
+// <img> at full-canvas scale, negative margin to trim transparent padding.
+// No blend mode, no filter — transparent PNG works directly on dark navy.
+//
+// frankenflow-orbit.png: fully opaque, grey BG (#e7e8e9). OG image only.
+
+// Pre-computed scale factors:
+//   Header (48px tall content): scale = 48/710
+//     img: 103.8 × 69.2px  |  crop: left -12.1px, top -8.7px  |  box: 80 × 48px
+//   Full wordmark shown — container 80px wide keeps mascot + "FrankenFlow" text
+
 type NavItem = { id: AppTab; label: string; emoji: string; subtitle: string }
 
 const NAV_ITEMS: NavItem[] = [
@@ -34,28 +50,38 @@ export function Layout({ activeTab, onTabChange, children }: LayoutProps) {
         minHeight: '60px',
       }}>
 
-        {/* Brand lockup — SVG wordmark, works on dark background natively */}
+        {/* ── Brand lockup: NEON PNG cropped to content ────────
+            Container is 80px wide × 48px tall (the logo content area).
+            The full 1536×1024 image renders at 103.8×69.2px inside it;
+            negative margins trim the 12.1px left / 8.7px top transparent padding.
+            Result: logo content fills the container exactly, no white box.
+        */}
         <div style={{
-          display: 'flex',
-          alignItems: 'center',
           flexShrink: 0,
           paddingRight: '12px',
           borderRight: '1px solid rgba(139, 92, 246, 0.25)',
-          cursor: 'default',
+          display: 'flex',
+          alignItems: 'center',
         }}>
-          {/*
-            wordmark.svg is an SVG with transparent background.
-            The mascot colours (electric green, purple) work directly on dark navy.
-            Text colours are set to white-readable purple shades inside the SVG.
-            No blend mode or filter needed.
-          */}
-          <img
-            src="/wordmark.svg"
-            alt="FrankenFlow"
-            width="200"
-            height="50"
-            style={{ display: 'block', height: '50px', width: 'auto' }}
-          />
+          <div style={{
+            width: '80px',
+            height: '48px',
+            overflow: 'hidden',
+            flexShrink: 0,
+          }}>
+            <img
+              src="/frankenflow-neon.png"
+              alt="FrankenFlow"
+              style={{
+                display: 'block',
+                width: '103.8px',
+                height: '69.2px',
+                marginLeft: '-12.1px',
+                marginTop: '-8.7px',
+                imageRendering: 'auto',
+              }}
+            />
+          </div>
         </div>
 
         {/* Nav ─────────────────────────────────────────────── */}
