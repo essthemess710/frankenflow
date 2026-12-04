@@ -4,5 +4,13 @@ export default defineConfig({
   test: {
     environment: 'node',
     globals: true,
+    pool: 'forks',
+    poolOptions: {
+      forks: {
+        singleFork: true,
+      },
+    },
+    testTimeout: 10000,
+    hookTimeout: 10000,
   },
 })

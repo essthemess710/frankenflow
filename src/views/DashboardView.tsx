@@ -1,4 +1,3 @@
-import React from 'react'
 import type { AppState } from '../store/useAppStore'
 import { Card, Badge, Button } from '../components/Card'
 
@@ -28,7 +27,6 @@ export function DashboardView({ store }: Props) {
   const selected = opportunities.filter(o => o.selected)
   const totalValue = selected.reduce((s, o) => s + o.netValueCents, 0)
   const totalTime = selected.reduce((s, o) => s + o.estimatedMinutes, 0)
-  const approved = opportunities.filter(o => o.approvedAt && !o.contentEditedAfterApproval)
 
   const hasDemoData = receipts.some(r => r.id.startsWith('rcpt-00'))
 

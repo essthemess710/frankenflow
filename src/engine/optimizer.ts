@@ -1,4 +1,4 @@
-import type { Opportunity, OptimizationInput, OptimizationResult, OpportunityId } from '../types'
+import type { OptimizationInput, OptimizationResult, OpportunityId } from '../types'
 
 // ============================================================
 // Time-Budget Optimizer (Exact 0/1 Knapsack)

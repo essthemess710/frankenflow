@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import type { AppState } from '../store/useAppStore'
 import type { Opportunity } from '../types'
 import { Card, Badge, Button } from '../components/Card'

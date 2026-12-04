@@ -67,7 +67,7 @@ export function CampaignsView() {
                     </InfoBlock>
                     <InfoBlock label="Required Evidence">
                       {campaign.requiredEvidence.map(e => (
-                        <Badge key={e} color="copper" style={{ marginRight: '4px' }}>{e.replace(/_/g, ' ')}</Badge>
+                        <Badge key={e} color="copper">{e.replace(/_/g, ' ')}</Badge>
                       ))}
                     </InfoBlock>
                   </div>

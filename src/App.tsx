@@ -1,4 +1,3 @@
-import React from 'react'
 import { Layout } from './components/Layout'
 import { DashboardView } from './views/DashboardView'
 import { ReceiptsView } from './views/ReceiptsView'

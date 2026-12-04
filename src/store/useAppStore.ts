@@ -58,7 +58,6 @@ function buildOpportunities(receipts: Receipt[], existingOpps: Opportunity[]): O
     const dna = buildDNA(campaign, receipts, allMatches, [])
     const eligibility = checkEligibility(campaign, dna)
 
-    const purchaseCostCents = dna.purchaseCostCents ?? 0
     const netValueCents = campaign.estimatedCompensationCents - 0 // incremental costs TBD
 
     return {
