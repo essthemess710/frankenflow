@@ -22,4 +22,29 @@ Records architectural and significant technical decisions, the alternatives cons
 
 ---
 
-*New decisions will be appended above the closing line.*
+### DEC-002 — Exact DP knapsack for time-budget optimization
+**Date:** 2025-12-03  
+**Status:** Accepted  
+**Decision:** Use exact 0/1 dynamic programming knapsack for opportunity selection, followed by a greedy conflict-resolution pass for exclusivity tags, followed by a fill-in pass for freed capacity.  
+**Rationale:** Exact algorithm is deterministic, explainable, and correct for small N (< 50 campaigns). Approximations would not be appropriate for a system presenting financial reasoning to users.  
+**Alternatives considered:** Greedy by value-per-minute ratio — rejected because it does not guarantee optimal solutions. Integer LP solver — rejected due to dependency requirements and complexity.
+
+### DEC-003 — Jaccard token similarity for product matching
+**Date:** 2025-12-03  
+**Status:** Accepted  
+**Decision:** Match receipt product names to campaign targets using token-based Jaccard similarity. Confidence levels (exact, high, medium, low, unmatched) are exposed in the DNA.  
+**Rationale:** Works without external services, tolerates minor spelling variations, and is computationally trivial.  
+**Alternatives considered:** Levenshtein edit distance — rejected because it is sensitive to token order and length rather than term overlap.
+
+### DEC-004 — Opportunity DNA as explicit evidence structure
+**Date:** 2025-12-03  
+**Status:** Accepted  
+**Decision:** Build a structured `OpportunityDNA` object per campaign that explicitly tracks what is known, what is inferred, and what is unknown. Unknown/unverified states are preserved throughout.  
+**Rationale:** Prevents the system from fabricating evidence or silently promoting uncertain conclusions to certain ones. Required by the guardrails.  
+**Key principle:** A purchase proves a purchase, not usage, satisfaction, or quality.
+
+### DEC-005 — Approval enforcement inside the export function
+**Date:** 2025-12-03  
+**Status:** Accepted  
+**Decision:** The export function (`handleExport` in ExportView) performs a programmatic eligibility check before generating a package. The UI approval gate is redundant on purpose — the check lives in the logic, not only the layout.  
+**Rationale:** Prevents bypassing the approval requirement by editing DOM state or calling the function directly.

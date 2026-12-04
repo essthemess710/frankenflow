@@ -190,7 +190,6 @@ export function ExportView({ store }: Props) {
   )
 }
 
-/** Build a plain-text content export package */
 function buildExportPackage(opp: Opportunity): string {
   const lines = [
     '=== FRANKENFLOW CONTENT PACKAGE ===',
@@ -220,10 +219,6 @@ function buildExportPackage(opp: Opportunity): string {
     '=== END OF PACKAGE ===',
   ]
   return lines.join('\n')
-}
-
-function formatCents(cents: number): string {
-  return `$${(cents / 100).toFixed(2)}`
 }
 
 function downloadTextFile(filename: string, content: string) {
