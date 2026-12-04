@@ -155,6 +155,9 @@ function OpportunityCard({ opp, expanded, onToggle, onUpdate }: OppCardProps) {
           {isApproved && <Badge color="gold">✓ Approved</Badge>}
           {needsReApproval && <Badge color="copper">Re-approval needed</Badge>}
           <Badge color="gold">{formatCents(opp.campaign.estimatedCompensationCents)}</Badge>
+          {opp.campaign.compensationType === 'flat_fee' && <Badge color="emerald">💵 Cash</Badge>}
+          {opp.campaign.compensationType === 'product_credit' && <Badge color="violet">🎁 Credit</Badge>}
+          {opp.campaign.compensationType === 'revenue_share_estimate' && <Badge color="copper">📈 Rev-share</Badge>}
           <Badge color="gray">{formatMinutes(opp.estimatedMinutes)}</Badge>
         </div>
       </div>
@@ -187,15 +190,27 @@ function OpportunityCard({ opp, expanded, onToggle, onUpdate }: OppCardProps) {
 
           {/* Eligibility */}
           <Section title="✅ Eligibility Check">
+            {!opp.eligibility.eligible && opp.eligibility.blockers.length > 0 && (
+              <div style={{ padding: '10px 12px', background: 'rgba(239, 68, 68, 0.1)', borderRadius: '8px', marginBottom: '10px', border: '1px solid rgba(239, 68, 68, 0.3)' }}>
+                <div style={{ fontSize: '0.78rem', fontWeight: 600, color: '#f87171', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                  Why ineligible
+                </div>
+                {opp.eligibility.blockers.map((b, i) => (
+                  <div key={i} style={{ fontSize: '0.88rem', color: '#f87171', marginBottom: '3px' }}>✗ {b}</div>
+                ))}
+              </div>
+            )}
             {opp.eligibility.reasons.map((r, i) => (
               <div key={i} style={{ fontSize: '0.88rem', color: '#34d399', marginBottom: '5px' }}>✓ {r}</div>
             ))}
             {opp.eligibility.warnings.map((w, i) => (
               <div key={i} style={{ fontSize: '0.88rem', color: '#fbbf24', marginBottom: '5px' }}>⚠ {w}</div>
             ))}
-            {opp.eligibility.blockers.map((b, i) => (
-              <div key={i} style={{ fontSize: '0.88rem', color: '#f87171', marginBottom: '5px' }}>✗ {b}</div>
-            ))}
+            {opp.eligibility.eligible && opp.eligibility.blockers.length === 0 && (
+              <div style={{ marginTop: '6px', fontSize: '0.78rem', color: '#6b7280' }}>
+                All eligibility checks passed. This opportunity is available to claim.
+              </div>
+            )}
           </Section>
 
           {/* Content draft */}
