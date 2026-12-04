@@ -2,9 +2,8 @@ import { useState } from 'react'
 import type { AppTab } from '../types'
 
 // ============================================================
-// Creator Galaxy — Orbital Navigation
-// Deep midnight navy, soft lavender, electric lime-green accents
-// Eight navigation nodes orbit around the creator (center)
+// Creator Galaxy — Brand-led landing page
+// Official mascot hero + orbital navigation map
 // ============================================================
 
 type OrbitalNode = {
@@ -17,14 +16,23 @@ type OrbitalNode = {
 }
 
 const NODES: OrbitalNode[] = [
-  { id: 'research', label: 'Research', icon: '🔍', implemented: false, angle: 0 },
-  { id: 'receipts', label: 'Receipts', icon: '🧾', implemented: true, targetTab: 'receipts', angle: 45 },
-  { id: 'platforms', label: 'Platforms', icon: '📱', implemented: false, angle: 90 },
-  { id: 'calendar', label: 'Calendar', icon: '📅', implemented: false, angle: 135 },
-  { id: 'compliance', label: 'Compliance', icon: '✓', implemented: false, angle: 180 },
-  { id: 'finance', label: 'Finance', icon: '💰', implemented: false, angle: 225 },
-  { id: 'media', label: 'Media', icon: '🎬', implemented: false, angle: 270 },
-  { id: 'campaigns', label: 'Campaigns', icon: '📡', implemented: true, targetTab: 'campaigns', angle: 315 },
+  { id: 'research',   label: 'Research',   icon: '🔍', implemented: false, angle: 0 },
+  { id: 'receipts',   label: 'Receipts',   icon: '🧾', implemented: true,  targetTab: 'receipts',  angle: 45 },
+  { id: 'platforms',  label: 'Platforms',  icon: '📱', implemented: false, angle: 90 },
+  { id: 'calendar',   label: 'Calendar',   icon: '📅', implemented: false, angle: 135 },
+  { id: 'compliance', label: 'Compliance', icon: '✓',  implemented: false, angle: 180 },
+  { id: 'finance',    label: 'Finance',    icon: '💰', implemented: false, angle: 225 },
+  { id: 'media',      label: 'Media',      icon: '🎬', implemented: false, angle: 270 },
+  { id: 'campaigns',  label: 'Campaigns',  icon: '📡', implemented: true,  targetTab: 'campaigns', angle: 315 },
+]
+
+// Value proposition pills shown on the landing hero
+const VALUE_PROPS = [
+  { icon: '🧾', text: 'Receipts you already have' },
+  { icon: '🔬', text: 'Evidence-based eligibility' },
+  { icon: '⚡', text: 'Exact time-budget optimiser' },
+  { icon: '🔒', text: 'All data stays in your browser' },
+  { icon: '🆓', text: 'Free — no subscriptions' },
 ]
 
 type Props = {
@@ -34,7 +42,6 @@ type Props = {
 }
 
 export function GalaxyView({ onNavigate, onViewMissionQueue, hasData }: Props) {
-  // On narrow viewports, default to list view to avoid 1000px orbital overflow
   const preferListView = window.innerWidth < 640
   const [view, setView] = useState<'orbital' | 'list'>(preferListView ? 'list' : 'orbital')
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -46,151 +53,334 @@ export function GalaxyView({ onNavigate, onViewMissionQueue, hasData }: Props) {
   }
 
   return (
-    <div style={{ minHeight: '80vh', display: 'flex', flexDirection: 'column', gap: '24px' }}>
-      {/* Header */}
-      <div style={{ textAlign: 'center', marginBottom: '8px' }}>
-        <h1 style={{ fontSize: '2rem', fontWeight: 700, color: '#d4a5ff', marginBottom: '10px', letterSpacing: '-0.02em' }}>
-          Creator Galaxy
-        </h1>
-        <p style={{ color: '#d1d5db', fontSize: '1rem', maxWidth: '700px', margin: '0 auto 20px' }}>
-          FrankenFlow finds the most valuable use of your time — based on what you already own.
-          No subscriptions. No tracking. All reasoning visible.
-        </p>
-        <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-          <button
-            onClick={onViewMissionQueue}
-            style={{
-              padding: '10px 24px',
-              borderRadius: '24px',
-              background: 'linear-gradient(135deg, #a3e635, #84cc16)',
-              color: '#1a1f3a',
-              fontWeight: 700,
-              fontSize: '0.9rem',
-              border: 'none',
-              cursor: 'pointer',
-              transition: 'transform 0.15s ease',
-            }}
-          >
-            ⚡ Go to Mission Control
-          </button>
-          <button
-            onClick={() => setView(view === 'orbital' ? 'list' : 'orbital')}
-            style={{
-              padding: '10px 20px',
-              borderRadius: '20px',
-              background: 'rgba(26, 31, 58, 0.9)',
-              color: '#d1d5db',
-              fontWeight: 500,
-              fontSize: '0.85rem',
-              border: '1px solid rgba(212, 165, 255, 0.3)',
-              cursor: 'pointer',
-            }}
-          >
-            {view === 'orbital' ? '☰ List View' : '🌌 Galaxy View'}
-          </button>
-        </div>
-      </div>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
 
-      {/* Hero explanation panel — only shown when no data loaded (first-time visitors) */}
-      {!hasData && (
+      {/* ── HERO ─────────────────────────────────────────────── */}
+      <section
+        aria-label="FrankenFlow introduction"
+        className="hero-grid"
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)',
+          gap: '0',
+          alignItems: 'center',
+          minHeight: '420px',
+          borderRadius: '20px',
+          overflow: 'hidden',
+          border: '1px solid rgba(139, 92, 246, 0.3)',
+          background: 'linear-gradient(135deg, #0d1130 0%, #1a1f3a 60%, #2d1f4a 100%)',
+          marginBottom: '28px',
+        }}
+      >
+        {/* Left — mascot */}
         <div style={{
-          maxWidth: '720px',
-          margin: '0 auto',
-          width: '100%',
-          borderRadius: '16px',
-          border: '1px solid rgba(163, 230, 53, 0.25)',
-          background: 'linear-gradient(135deg, rgba(26, 31, 58, 0.95), rgba(45, 53, 97, 0.6))',
-          padding: '24px 28px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '32px 0 32px 32px',
+          position: 'relative',
         }}>
-          <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#fcd34d', marginBottom: '10px' }}>
-            What does FrankenFlow do?
+          {/* Glow aura behind mascot */}
+          <div style={{
+            position: 'absolute',
+            width: '280px',
+            height: '280px',
+            borderRadius: '50%',
+            background: 'radial-gradient(circle, rgba(139,92,246,0.25) 0%, transparent 70%)',
+            pointerEvents: 'none',
+          }} aria-hidden="true" />
+
+          {/*
+            PNG has a white background — mix-blend-mode: multiply dissolves the
+            white into the dark gradient, leaving the mascot colours intact.
+            We use object-fit + object-position to crop to the mascot character
+            (left ~65% of the 1536-wide image) and exclude excess whitespace.
+          */}
+          <div style={{
+            width: '260px',
+            height: '260px',
+            overflow: 'hidden',
+            borderRadius: '50%',
+            flexShrink: 0,
+            // Soft purple ring to frame the mascot
+            boxShadow: '0 0 0 3px rgba(139,92,246,0.5), 0 0 40px rgba(139,92,246,0.3), 0 0 80px rgba(163,230,53,0.1)',
+          }}>
+            <img
+              src="/frankenflow-logo.png"
+              alt="FrankenFlow mascot — a friendly Frankenstein's monster in electric green"
+              style={{
+                width: '390px',          // wider than the circle → crops right side (wordmark)
+                height: '260px',
+                objectFit: 'cover',
+                objectPosition: '20% center',
+                mixBlendMode: 'multiply',
+                filter: 'brightness(1.1) saturate(1.1)',
+                display: 'block',
+                marginLeft: '-20px',     // shift left to centre mascot in circle
+              }}
+            />
           </div>
-          <p style={{ color: '#d1d5db', fontSize: '0.95rem', lineHeight: 1.65, marginBottom: '16px' }}>
-            It answers one question: <em style={{ color: '#f3f4f6' }}>"Given what I already own and how much time I have — what is the most valuable use of my time today?"</em>
-          </p>
-          <p style={{ color: '#9ca3af', fontSize: '0.875rem', marginBottom: '20px' }}>
-            Upload your receipts → see which campaigns you qualify for → run the optimizer → approve and export your content plan.
+        </div>
+
+        {/* Right — copy */}
+        <div style={{ padding: '36px 36px 36px 16px' }}>
+          <div style={{
+            display: 'inline-block',
+            padding: '4px 12px',
+            borderRadius: '20px',
+            background: 'rgba(163, 230, 53, 0.12)',
+            border: '1px solid rgba(163, 230, 53, 0.35)',
+            fontSize: '0.72rem',
+            fontWeight: 700,
+            color: '#a3e635',
+            letterSpacing: '0.1em',
+            textTransform: 'uppercase',
+            marginBottom: '14px',
+          }}>
+            Free · Local-first · No tracking
+          </div>
+
+          <h1 style={{
+            fontSize: 'clamp(1.4rem, 3vw, 2rem)',
+            fontWeight: 800,
+            lineHeight: 1.2,
+            marginBottom: '14px',
+            letterSpacing: '-0.02em',
+          }}>
+            <span style={{ color: '#f3f4f6' }}>What is the most valuable</span>
+            <br />
+            <span style={{
+              background: 'linear-gradient(90deg, #a78bfa, #34d399)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+            }}>
+              use of your time today?
+            </span>
+          </h1>
+
+          <p style={{
+            color: '#d1d5db',
+            fontSize: '0.95rem',
+            lineHeight: 1.65,
+            marginBottom: '20px',
+            maxWidth: '380px',
+          }}>
+            FrankenFlow analyses receipts you already have, checks which brand campaigns you qualify for, and builds an exact schedule — ranked by real value.
           </p>
 
-          {/* Step chips (B2) */}
-          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '20px' }}>
-            {[
-              { n: '1', label: 'Upload receipts', tab: 'receipts' as AppTab },
-              { n: '2', label: 'Run optimizer', tab: 'dashboard' as AppTab },
-              { n: '3', label: 'Export content plan', tab: 'export' as AppTab },
-            ].map(step => (
+          {/* Value prop pills */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '24px' }}>
+            {VALUE_PROPS.map(vp => (
+              <span key={vp.text} style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                padding: '4px 10px',
+                borderRadius: '14px',
+                background: 'rgba(45, 53, 97, 0.7)',
+                border: '1px solid rgba(139, 92, 246, 0.25)',
+                fontSize: '0.78rem',
+                color: '#d1d5db',
+              }}>
+                <span>{vp.icon}</span> {vp.text}
+              </span>
+            ))}
+          </div>
+
+          {/* Primary CTA */}
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
+            <button
+              onClick={onViewMissionQueue}
+              style={{
+                padding: '12px 28px',
+                borderRadius: '28px',
+                background: 'linear-gradient(135deg, #a3e635, #84cc16)',
+                color: '#0d1130',
+                fontWeight: 800,
+                fontSize: '0.95rem',
+                border: 'none',
+                cursor: 'pointer',
+                transition: 'transform 0.15s ease, box-shadow 0.15s ease',
+                boxShadow: '0 4px 20px rgba(163, 230, 53, 0.4)',
+                letterSpacing: '-0.01em',
+              }}
+              onMouseEnter={e => {
+                if (!prefersReducedMotion) {
+                  e.currentTarget.style.transform = 'translateY(-2px)'
+                  e.currentTarget.style.boxShadow = '0 6px 28px rgba(163, 230, 53, 0.55)'
+                }
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.transform = ''
+                e.currentTarget.style.boxShadow = '0 4px 20px rgba(163, 230, 53, 0.4)'
+              }}
+            >
+              ⚡ Try the demo — 30 seconds
+            </button>
+
+            {hasData && (
               <button
-                key={step.n}
-                onClick={() => onNavigate(step.tab)}
+                onClick={onViewMissionQueue}
                 style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '8px 14px',
-                  borderRadius: '20px',
+                  padding: '12px 22px',
+                  borderRadius: '28px',
                   background: 'rgba(139, 92, 246, 0.15)',
+                  color: '#d4a5ff',
+                  fontWeight: 600,
+                  fontSize: '0.9rem',
                   border: '1px solid rgba(139, 92, 246, 0.4)',
-                  color: '#d1d5db',
-                  fontSize: '0.825rem',
-                  fontWeight: 500,
                   cursor: 'pointer',
                   transition: 'background 0.15s ease',
                 }}
               >
+                → Continue to Mission Control
+              </button>
+            )}
+          </div>
+
+          {!hasData && (
+            <div style={{ marginTop: '10px', fontSize: '0.74rem', color: '#6b7280' }}>
+              Loads 15 fictional campaigns &amp; 10 demo receipts. All data stays in your browser.
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ── HOW IT WORKS (first-time only) ───────────────────── */}
+      {!hasData && (
+        <section
+          aria-label="How FrankenFlow works"
+          className="steps-grid"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(3, 1fr)',
+            gap: '12px',
+            marginBottom: '28px',
+          }}
+        >
+          {[
+            {
+              n: '1', icon: '🧾', tab: 'receipts' as AppTab,
+              label: 'Upload receipts',
+              desc: 'Import purchase receipts as text or CSV. The engine identifies which products you own.',
+            },
+            {
+              n: '2', icon: '⚡', tab: 'dashboard' as AppTab,
+              label: 'Run the optimiser',
+              desc: 'Set your available time. The optimiser picks the highest-value campaigns that fit your schedule.',
+            },
+            {
+              n: '3', icon: '📦', tab: 'export' as AppTab,
+              label: 'Approve &amp; export',
+              desc: 'Review each selection, approve the content draft, then export the full package — no auto-publish.',
+            },
+          ].map(step => (
+            <button
+              key={step.n}
+              onClick={() => onNavigate(step.tab)}
+              style={{
+                textAlign: 'left',
+                padding: '20px',
+                borderRadius: '14px',
+                background: 'rgba(26, 31, 58, 0.8)',
+                border: '1px solid rgba(139, 92, 246, 0.2)',
+                cursor: 'pointer',
+                transition: 'border-color 0.15s ease, background 0.15s ease',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '10px',
+              }}
+              onMouseEnter={e => {
+                e.currentTarget.style.borderColor = 'rgba(163, 230, 53, 0.4)'
+                e.currentTarget.style.background = 'rgba(26, 31, 58, 1)'
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.borderColor = 'rgba(139, 92, 246, 0.2)'
+                e.currentTarget.style.background = 'rgba(26, 31, 58, 0.8)'
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <span style={{
-                  width: '20px',
-                  height: '20px',
-                  borderRadius: '50%',
-                  background: 'rgba(139, 92, 246, 0.5)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontSize: '0.72rem',
-                  fontWeight: 700,
-                  color: '#d4a5ff',
-                  flexShrink: 0,
+                  width: '28px', height: '28px', borderRadius: '50%',
+                  background: 'rgba(139, 92, 246, 0.3)',
+                  display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                  fontSize: '0.78rem', fontWeight: 800, color: '#d4a5ff', flexShrink: 0,
                 }}>
                   {step.n}
                 </span>
+                <span style={{ fontSize: '1.4rem' }}>{step.icon}</span>
+              </div>
+              <div style={{ fontWeight: 700, color: '#f3f4f6', fontSize: '0.95rem' }}>
                 {step.label}
-              </button>
-            ))}
-          </div>
+              </div>
+              <div
+                style={{ fontSize: '0.8rem', color: '#9ca3af', lineHeight: 1.5 }}
+                dangerouslySetInnerHTML={{ __html: step.desc }}
+              />
+            </button>
+          ))}
+        </section>
+      )}
 
+      {/* ── GALAXY MAP header row ────────────────────────────── */}
+      <div style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        flexWrap: 'wrap',
+        gap: '12px',
+        marginBottom: '8px',
+      }}>
+        <h2 style={{ fontSize: '1.1rem', fontWeight: 600, color: '#d4a5ff', margin: 0 }}>
+          🌌 Creator Galaxy Map
+        </h2>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
           <button
             onClick={onViewMissionQueue}
             style={{
-              padding: '11px 24px',
-              borderRadius: '24px',
+              padding: '8px 20px',
+              borderRadius: '20px',
               background: 'linear-gradient(135deg, #a3e635, #84cc16)',
               color: '#1a1f3a',
               fontWeight: 700,
-              fontSize: '0.9rem',
+              fontSize: '0.85rem',
               border: 'none',
               cursor: 'pointer',
             }}
           >
-            ⚡ Try the demo — 30 seconds to see it working
+            ⚡ Mission Control
           </button>
-          <div style={{ marginTop: '10px', fontSize: '0.75rem', color: '#6b7280' }}>
-            Loads 15 fictional campaigns and 10 demo receipts. All data stays in your browser.
-          </div>
+          <button
+            onClick={() => setView(view === 'orbital' ? 'list' : 'orbital')}
+            style={{
+              padding: '8px 16px',
+              borderRadius: '20px',
+              background: 'rgba(26, 31, 58, 0.9)',
+              color: '#d1d5db',
+              fontWeight: 500,
+              fontSize: '0.82rem',
+              border: '1px solid rgba(212, 165, 255, 0.3)',
+              cursor: 'pointer',
+            }}
+          >
+            {view === 'orbital' ? '☰ List' : '🌌 Orbital'}
+          </button>
         </div>
-      )}
+      </div>
 
-      {/* Orbital View */}
+      {/* ── Orbital Map ──────────────────────────────────────── */}
       {view === 'orbital' && (
         <div style={{
           position: 'relative',
           width: '100%',
           maxWidth: '1000px',
-          height: '720px',
+          height: '680px',
           margin: '0 auto',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
         }}>
-          {/* Starfield background */}
+          {/* Starfield */}
           <svg
             style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', opacity: 0.4 }}
             aria-hidden="true"
@@ -203,7 +393,7 @@ export function GalaxyView({ onNavigate, onViewMissionQueue, hasData }: Props) {
             })}
           </svg>
 
-          {/* Orbital path */}
+          {/* Orbital paths */}
           <svg
             style={{ position: 'absolute', width: '100%', height: '100%', pointerEvents: 'none' }}
             viewBox="0 0 500 500"
@@ -213,26 +403,36 @@ export function GalaxyView({ onNavigate, onViewMissionQueue, hasData }: Props) {
             <ellipse cx="250" cy="250" rx="150" ry="150" fill="none" stroke="rgba(163, 230, 53, 0.08)" strokeWidth="1" strokeDasharray="3 8" />
           </svg>
 
-          {/* Creator Center */}
+          {/* Creator centre — mascot */}
           <div style={{
             position: 'absolute',
-            width: '140px',
-            height: '140px',
+            width: '150px',
+            height: '150px',
             borderRadius: '50%',
-            background: 'radial-gradient(circle at 40% 40%, #fcd34d, #d97706)',
-            border: '3px solid rgba(252, 211, 77, 0.6)',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            boxShadow: '0 0 60px rgba(251, 191, 36, 0.5), 0 0 120px rgba(251, 191, 36, 0.2)',
+            overflow: 'hidden',
+            border: '3px solid rgba(139, 92, 246, 0.6)',
+            boxShadow: '0 0 50px rgba(139, 92, 246, 0.5), 0 0 100px rgba(163, 230, 53, 0.15)',
             zIndex: 10,
+            background: '#1a1f3a',
           }}>
-            <div style={{ fontSize: '2.4rem' }}>⭐</div>
-            <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#1a1f3a', marginTop: '4px', letterSpacing: '0.1em' }}>YOU</div>
+            <img
+              src="/frankenflow-logo.png"
+              alt="FrankenFlow mascot"
+              aria-hidden="true"
+              style={{
+                width: '230px',
+                height: '150px',
+                objectFit: 'cover',
+                objectPosition: '20% center',
+                mixBlendMode: 'multiply',
+                filter: 'brightness(1.15) saturate(1.1)',
+                display: 'block',
+                marginLeft: '-18px',
+              }}
+            />
           </div>
 
-          {/* Orbital Nodes */}
+          {/* Orbital nodes */}
           {NODES.map(node => {
             const orbitRadius = 210
             const angleRad = (node.angle * Math.PI) / 180
@@ -289,7 +489,7 @@ export function GalaxyView({ onNavigate, onViewMissionQueue, hasData }: Props) {
         </div>
       )}
 
-      {/* List View (accessible alternative) */}
+      {/* ── List View (accessible + mobile) ──────────────────── */}
       {view === 'list' && (
         <div style={{ maxWidth: '600px', margin: '0 auto', width: '100%' }}>
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -335,23 +535,33 @@ export function GalaxyView({ onNavigate, onViewMissionQueue, hasData }: Props) {
         </div>
       )}
 
-      {/* Logo */}
-      <div style={{ textAlign: 'center', marginTop: '24px', paddingBottom: '16px' }}>
+      {/* ── Footer brand lockup ──────────────────────────────── */}
+      <div style={{ textAlign: 'center', marginTop: '40px', paddingBottom: '8px' }}>
         <div style={{
           display: 'inline-flex',
           alignItems: 'center',
-          gap: '10px',
-          padding: '12px 24px',
+          gap: '0',
+          padding: '8px 20px',
           borderRadius: '32px',
-          border: '1px solid rgba(212, 165, 255, 0.2)',
-          background: 'rgba(26, 31, 58, 0.6)',
+          border: '1px solid rgba(139, 92, 246, 0.2)',
+          background: 'rgba(26, 31, 58, 0.5)',
         }}>
-          <img src="/logo.svg" alt="FrankenFlow logo" style={{ height: '36px', width: 'auto' }} />
-          <div style={{ textAlign: 'left' }}>
-            <div style={{ fontSize: '0.68rem', color: '#6b7280', letterSpacing: '0.08em' }}>YOUR CREATIVE UNIVERSE</div>
+          <img
+            src="/frankenflow-logo.png"
+            alt="FrankenFlow"
+            style={{
+              height: '44px',
+              width: 'auto',
+              mixBlendMode: 'multiply',
+              filter: 'brightness(1.1)',
+            }}
+          />
+          <div style={{ marginLeft: '4px', textAlign: 'left' }}>
+            <div style={{ fontSize: '0.65rem', color: '#6b7280', letterSpacing: '0.08em' }}>YOUR CREATIVE UNIVERSE</div>
           </div>
         </div>
       </div>
+
     </div>
   )
 }

@@ -77,9 +77,20 @@ h1, h2, h3, h4, h5, h6 {
   outline-offset: 2px;
 }
 
-/* Mobile responsiveness */
+/* ── Responsive breakpoints ──────────────────────────────── */
+
 @media (max-width: 640px) {
   .main-content {
     padding: 16px 12px !important;
+  }
+
+  /* Hero: stack mascot above copy on mobile */
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* How-it-works steps: stack vertically on mobile */
+  .steps-grid {
+    grid-template-columns: 1fr !important;
   }
 }
