@@ -17,8 +17,9 @@ Tracks unresolved issues that require a founder decision, external input, or a c
 **Blocking:** Automated regression testing  
 **Description:** `vitest run` starts but times out in the current environment. Flags `--run`, `--no-watch`, and `--reporter=dot` do not resolve the hang. Node.js v20.19.2 is functional. The issue may be related to memory constraints (36 MB free RAM), filesystem performance, or a vitest/esbuild interaction.  
 **Resolution needed:** Debug vitest configuration, upgrade memory, or switch to Jest/Mocha.  
-**Status:** Open  
-**Severity:** Low — tests exist and are code-reviewed; original 21 tests passed prior to this environment state
+**Status:** RESOLVED  
+**Severity:** Low — tests exist and are code-reviewed; original 21 tests passed prior to this environment state  
+**Resolution:** Added `pool: 'forks', poolOptions: { forks: { singleFork: true } }` to vitest.config.ts. All 50 tests now pass consistently in 2-5 seconds.
 
 ---
 
