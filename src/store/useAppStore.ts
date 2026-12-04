@@ -83,7 +83,7 @@ export function useAppStore(): AppState {
   const [receipts, setReceipts] = useState<Receipt[]>([])
   const [opportunities, setOpportunities] = useState<Opportunity[]>([])
   const [mediaAssets] = useState<MediaAsset[]>([])
-  const [activeTab, setActiveTab] = useState<AppTab>('dashboard')
+  const [activeTab, setActiveTab] = useState<AppTab>('galaxy')
   const [availableMinutes, setAvailableMinutes] = useState(240)
   const [optimizationResult, setOptimizationResult] = useState<OptimizationResult | null>(null)
   const [isLoading, setIsLoading] = useState(false)

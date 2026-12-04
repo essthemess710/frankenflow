@@ -1,4 +1,5 @@
 import { Layout } from './components/Layout'
+import { GalaxyView } from './views/GalaxyView'
 import { DashboardView } from './views/DashboardView'
 import { ReceiptsView } from './views/ReceiptsView'
 import { CampaignsView } from './views/CampaignsView'
@@ -25,6 +26,7 @@ export default function App() {
         </div>
       )}
 
+      {store.activeTab === 'galaxy'         && <GalaxyView onNavigate={store.setActiveTab} onViewMissionQueue={() => store.setActiveTab('dashboard')} />}
       {store.activeTab === 'dashboard'      && <DashboardView store={store} />}
       {store.activeTab === 'receipts'       && <ReceiptsView store={store} />}
       {store.activeTab === 'campaigns'      && <CampaignsView />}

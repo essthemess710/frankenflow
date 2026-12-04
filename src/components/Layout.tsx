@@ -4,10 +4,11 @@ import type { AppTab } from '../types'
 type NavItem = { id: AppTab; label: string; emoji: string }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: 'dashboard', label: 'Mission Queue', emoji: '⚡' },
+  { id: 'galaxy', label: 'Galaxy', emoji: '🌌' },
+  { id: 'dashboard', label: 'Mission Control', emoji: '⚡' },
+  { id: 'opportunities', label: 'Opportunities', emoji: '🔬' },
   { id: 'receipts',  label: 'Receipts',       emoji: '🧾' },
   { id: 'campaigns', label: 'Campaigns',       emoji: '📡' },
-  { id: 'opportunities', label: 'Opportunities', emoji: '🔬' },
   { id: 'export',   label: 'Export',          emoji: '📦' },
 ]
 

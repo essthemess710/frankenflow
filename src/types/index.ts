@@ -160,4 +160,4 @@ export type OptimizationResult = {
 
 // ── App State ────────────────────────────────────────────────
 
-export type AppTab = 'dashboard' | 'receipts' | 'campaigns' | 'opportunities' | 'export'
+export type AppTab = 'galaxy' | 'dashboard' | 'receipts' | 'campaigns' | 'opportunities' | 'export'
