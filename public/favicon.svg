@@ -1,6 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" fill="#0a0e27" rx="12"/>
-  <path d="M32 12 L28 28 L14 24 L24 36 L12 46 L28 40 L32 56 L36 40 L52 46 L42 36 L54 24 L40 28 Z" 
-        fill="#a3e635" stroke="#84cc16" stroke-width="1.5" stroke-linejoin="round"/>
-  <circle cx="32" cy="32" r="6" fill="#fcd34d"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="FrankenFlow">
+  <defs>
+    <radialGradient id="fvFace" cx="45%" cy="60%" r="60%">
+      <stop offset="0%"   stop-color="#c8f97a"/>
+      <stop offset="60%"  stop-color="#8ecf3a"/>
+      <stop offset="100%" stop-color="#5a9e1e"/>
+    </radialGradient>
+    <linearGradient id="fvHair" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"  stop-color="#2d1b4e"/>
+      <stop offset="100%" stop-color="#4a2272"/>
+    </linearGradient>
+    <linearGradient id="fvOrbit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <linearGradient id="fvFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"  stop-color="#6d28d9"/>
+      <stop offset="100%" stop-color="#9333ea"/>
+    </linearGradient>
+    <clipPath id="fvClip">
+      <rect x="10" y="6" width="44" height="52" rx="12"/>
+    </clipPath>
+    <clipPath id="fvBack"><rect x="0" y="36" width="64" height="28"/></clipPath>
+    <clipPath id="fvFront"><rect x="0" y="0" width="64" height="36"/></clipPath>
+  </defs>
+
+  <!-- Back orbit -->
+  <ellipse cx="34" cy="40" rx="28" ry="9"
+    fill="none" stroke="url(#fvOrbit)" stroke-width="4"
+    clip-path="url(#fvBack)"/>
+
+  <!-- Neck bolts -->
+  <rect x="8"  y="36" width="6" height="6" rx="2" fill="#a78bfa"/>
+  <rect x="50" y="36" width="6" height="6" rx="2" fill="#a78bfa"/>
+
+  <!-- Head frame -->
+  <rect x="14" y="8" width="38" height="52" rx="12" fill="url(#fvFrame)"/>
+
+  <!-- Hair -->
+  <rect x="16" y="10" width="34" height="22" rx="10" fill="url(#fvHair)"/>
+
+  <!-- Hairline zigzag -->
+  <polygon points="16,28 20,18 24,27 29,16 34,27 39,15 44,27 48,18 50,28"
+    fill="#8ecf3a"/>
+
+  <!-- Face -->
+  <rect x="16" y="26" width="34" height="30" rx="0" fill="url(#fvFace)" clip-path="url(#fvClip)"/>
+
+  <!-- Eyes -->
+  <path d="M 21 40 Q 25 35 29 40" fill="none" stroke="#2d4a1a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 35 40 Q 39 35 43 40" fill="none" stroke="#2d4a1a" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Smile -->
+  <path d="M 23 48 Q 32 55 41 48" fill="none" stroke="#2d4a1a" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Scar -->
+  <line x1="41" y1="33" x2="47" y2="40" stroke="#2d4a1a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="47" y1="33" x2="41" y2="40" stroke="#2d4a1a" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Front orbit -->
+  <ellipse cx="34" cy="40" rx="28" ry="9"
+    fill="none" stroke="url(#fvOrbit)" stroke-width="4"
+    clip-path="url(#fvFront)"/>
+
+  <!-- Sparkle -->
+  <path d="M 54,12 L 55.4,17.6 L 61,19 L 55.4,20.4 L 54,26 L 52.6,20.4 L 47,19 L 52.6,17.6 Z"
+    fill="#c084fc" opacity="0.9"/>
 </svg>

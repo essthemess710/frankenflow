@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="FrankenFlow mascot">
+  <defs>
+    <!-- Green face gradient: bright lime at bottom, mid green at top -->
+    <radialGradient id="faceGrad" cx="45%" cy="60%" r="60%">
+      <stop offset="0%"   stop-color="#c8f97a"/>
+      <stop offset="55%"  stop-color="#8ecf3a"/>
+      <stop offset="100%" stop-color="#5a9e1e"/>
+    </radialGradient>
+    <!-- Purple header/hair gradient -->
+    <linearGradient id="hairGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#2d1b4e"/>
+      <stop offset="100%" stop-color="#4a2272"/>
+    </linearGradient>
+    <!-- Orbit ring gradient -->
+    <linearGradient id="orbitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#7c3aed"/>
+      <stop offset="50%"  stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <!-- Purple frame gradient -->
+    <linearGradient id="frameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <!-- Bolt/neck connector gradient -->
+    <linearGradient id="boltGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ── Orbit ring (back arc — behind mascot) ── -->
+  <ellipse cx="102" cy="110" rx="68" ry="20"
+    fill="none"
+    stroke="url(#orbitGrad)"
+    stroke-width="6"
+    stroke-linecap="round"
+    stroke-dasharray="1 0"
+    clip-path="url(#backClip)"
+  />
+  <!-- Back half clip: only show bottom of ellipse -->
+  <defs>
+    <clipPath id="backClip">
+      <rect x="0" y="110" width="200" height="90"/>
+    </clipPath>
+    <clipPath id="frontClip">
+      <rect x="0" y="0" width="200" height="110"/>
+    </clipPath>
+  </defs>
+
+  <!-- ── Neck bolts (behind head) ── -->
+  <!-- Left bolt -->
+  <rect x="38" y="102" width="14" height="10" rx="4" fill="url(#boltGrad)"/>
+  <rect x="34" y="98"  width="10" height="6"  rx="3" fill="#c4b5fd"/>
+  <!-- Right bolt -->
+  <rect x="148" y="102" width="14" height="10" rx="4" fill="url(#boltGrad)"/>
+  <rect x="156" y="98"  width="10" height="6"  rx="3" fill="#c4b5fd"/>
+
+  <!-- ── Head frame (rounded square, purple border) ── -->
+  <rect x="52" y="38" width="96" height="96" rx="20"
+    fill="url(#frameGrad)"
+  />
+
+  <!-- ── Hair / dark top of head ── -->
+  <rect x="56" y="42" width="88" height="52" rx="17"
+    fill="url(#hairGrad)"
+  />
+
+  <!-- ── Zigzag hairline (electric green peaks into dark hair) ── -->
+  <polygon
+    points="56,78 64,60 72,74 82,56 92,72 102,54 112,72 122,56 132,74 140,60 144,78"
+    fill="#8ecf3a"
+  />
+
+  <!-- ── Face (green, fills lower portion of head) ── -->
+  <rect x="56" y="72" width="88" height="58" rx="0"
+    fill="url(#faceGrad)"
+  />
+  <!-- Round bottom corners of face to match frame -->
+  <rect x="56" y="110" width="88" height="24" rx="0" fill="url(#faceGrad)"/>
+  <rect x="56" y="110" width="88" height="24" rx="17"
+    fill="none" stroke="none"/>
+  <!-- Clip face to frame shape -->
+  <defs>
+    <clipPath id="faceClip">
+      <rect x="56" y="38" width="88" height="96" rx="20"/>
+    </clipPath>
+  </defs>
+  <rect x="56" y="72" width="88" height="62" rx="0"
+    fill="url(#faceGrad)" clip-path="url(#faceClip)"/>
+
+  <!-- ── Scar (stitched X on right cheek) ── -->
+  <line x1="118" y1="82" x2="130" y2="94" stroke="#2d4a1a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="130" y1="82" x2="118" y2="94" stroke="#2d4a1a" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Stitch dots -->
+  <circle cx="118" cy="82" r="1.5" fill="#2d4a1a"/>
+  <circle cx="130" cy="94" r="1.5" fill="#2d4a1a"/>
+  <circle cx="130" cy="82" r="1.5" fill="#2d4a1a"/>
+  <circle cx="118" cy="94" r="1.5" fill="#2d4a1a"/>
+
+  <!-- ── Eyes (curved, happy/squinting) ── -->
+  <!-- Left eye arch -->
+  <path d="M 70 95 Q 76 88 82 95" fill="none" stroke="#2d4a1a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Right eye arch -->
+  <path d="M 98 95 Q 104 88 110 95" fill="none" stroke="#2d4a1a" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- ── Smile ── -->
+  <path d="M 76 108 Q 90 118 104 108" fill="none" stroke="#2d4a1a" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- ── Orbit ring (front arc — in front of mascot) ── -->
+  <ellipse cx="102" cy="110" rx="68" ry="20"
+    fill="none"
+    stroke="url(#orbitGrad)"
+    stroke-width="6"
+    stroke-linecap="round"
+    clip-path="url(#frontClip)"
+  />
+
+  <!-- ── Sparkle (top right) ── -->
+  <g transform="translate(154, 42)">
+    <!-- 4-point star -->
+    <path d="M 0,-14 L 2,-2 L 14,0 L 2,2 L 0,14 L -2,2 L -14,0 L -2,-2 Z"
+      fill="none"
+      stroke="url(#orbitGrad)"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+    <path d="M 0,-10 L 1.5,-1.5 L 10,0 L 1.5,1.5 L 0,10 L -1.5,1.5 L -10,0 L -1.5,-1.5 Z"
+      fill="#c084fc"
+      opacity="0.6"
+    />
+  </g>
+</svg>

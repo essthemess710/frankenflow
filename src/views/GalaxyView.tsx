@@ -3,7 +3,7 @@ import type { AppTab } from '../types'
 
 // ============================================================
 // Creator Galaxy — Brand-led landing page
-// Official mascot hero + orbital navigation map
+// Official SVG mascot · orbital navigation · dark galaxy identity
 // ============================================================
 
 type OrbitalNode = {
@@ -26,12 +26,11 @@ const NODES: OrbitalNode[] = [
   { id: 'campaigns',  label: 'Campaigns',  icon: '📡', implemented: true,  targetTab: 'campaigns', angle: 315 },
 ]
 
-// Value proposition pills shown on the landing hero
 const VALUE_PROPS = [
-  { icon: '🧾', text: 'Receipts you already have' },
+  { icon: '🧾', text: 'Receipts you already own' },
   { icon: '🔬', text: 'Evidence-based eligibility' },
   { icon: '⚡', text: 'Exact time-budget optimiser' },
-  { icon: '🔒', text: 'All data stays in your browser' },
+  { icon: '🔒', text: 'All data stays local' },
   { icon: '🆓', text: 'Free — no subscriptions' },
 ]
 
@@ -55,102 +54,118 @@ export function GalaxyView({ onNavigate, onViewMissionQueue, hasData }: Props) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
 
-      {/* ── HERO ─────────────────────────────────────────────── */}
+      {/* ═══════════════════════════════════════════════════════
+          HERO — mascot left, copy right
+          Two-column on desktop/tablet; stacks on mobile via CSS class
+      ═══════════════════════════════════════════════════════ */}
       <section
         aria-label="FrankenFlow introduction"
         className="hero-grid"
         style={{
           display: 'grid',
-          gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)',
+          gridTemplateColumns: '340px 1fr',
           gap: '0',
-          alignItems: 'center',
-          minHeight: '420px',
+          alignItems: 'stretch',
           borderRadius: '20px',
           overflow: 'hidden',
           border: '1px solid rgba(139, 92, 246, 0.3)',
           background: 'linear-gradient(135deg, #0d1130 0%, #1a1f3a 60%, #2d1f4a 100%)',
-          marginBottom: '28px',
+          marginBottom: '24px',
+          minHeight: '380px',
         }}
       >
-        {/* Left — mascot */}
+        {/* Left — mascot panel */}
         <div style={{
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: '32px 0 32px 32px',
+          background: 'linear-gradient(160deg, #130d2e 0%, #1e1040 100%)',
+          borderRight: '1px solid rgba(139, 92, 246, 0.2)',
+          padding: '32px',
           position: 'relative',
+          overflow: 'hidden',
         }}>
-          {/* Glow aura behind mascot */}
-          <div style={{
-            position: 'absolute',
-            width: '280px',
-            height: '280px',
-            borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(139,92,246,0.25) 0%, transparent 70%)',
-            pointerEvents: 'none',
-          }} aria-hidden="true" />
+          {/* Radial glow behind mascot */}
+          <div
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              background: 'radial-gradient(ellipse at 50% 60%, rgba(109,40,217,0.35) 0%, transparent 70%)',
+              pointerEvents: 'none',
+            }}
+          />
+          {/* Secondary green glow, lower */}
+          <div
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              bottom: 0,
+              left: '50%',
+              transform: 'translateX(-50%)',
+              width: '200px',
+              height: '80px',
+              background: 'radial-gradient(ellipse, rgba(163,230,53,0.15) 0%, transparent 70%)',
+              pointerEvents: 'none',
+            }}
+          />
 
           {/*
-            PNG has a white background — mix-blend-mode: multiply dissolves the
-            white into the dark gradient, leaving the mascot colours intact.
-            We use object-fit + object-position to crop to the mascot character
-            (left ~65% of the 1536-wide image) and exclude excess whitespace.
+            mascot.svg: fully transparent background, electric green + purple.
+            Renders correctly on dark backgrounds with no CSS workarounds needed.
           */}
-          <div style={{
-            width: '260px',
-            height: '260px',
-            overflow: 'hidden',
-            borderRadius: '50%',
-            flexShrink: 0,
-            // Soft purple ring to frame the mascot
-            boxShadow: '0 0 0 3px rgba(139,92,246,0.5), 0 0 40px rgba(139,92,246,0.3), 0 0 80px rgba(163,230,53,0.1)',
-          }}>
-            <img
-              src="/frankenflow-logo.png"
-              alt="FrankenFlow mascot — a friendly Frankenstein's monster in electric green"
-              style={{
-                width: '390px',          // wider than the circle → crops right side (wordmark)
-                height: '260px',
-                objectFit: 'cover',
-                objectPosition: '20% center',
-                mixBlendMode: 'multiply',
-                filter: 'brightness(1.1) saturate(1.1)',
-                display: 'block',
-                marginLeft: '-20px',     // shift left to centre mascot in circle
-              }}
-            />
-          </div>
+          <img
+            src="/mascot.svg"
+            alt="FrankenFlow mascot — smiling Frankenstein with electric green face and purple orbit"
+            width="220"
+            height="220"
+            style={{
+              display: 'block',
+              width: '220px',
+              height: '220px',
+              position: 'relative',
+              zIndex: 1,
+              // Subtle pulse: only when motion is allowed
+              animation: prefersReducedMotion ? 'none' : 'mascotFloat 4s ease-in-out infinite',
+            }}
+          />
         </div>
 
-        {/* Right — copy */}
-        <div style={{ padding: '36px 36px 36px 16px' }}>
+        {/* Right — copy panel */}
+        <div style={{ padding: '36px 36px 36px 32px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+
+          {/* Who it's for — creator badge */}
           <div style={{
-            display: 'inline-block',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '6px',
             padding: '4px 12px',
             borderRadius: '20px',
-            background: 'rgba(163, 230, 53, 0.12)',
-            border: '1px solid rgba(163, 230, 53, 0.35)',
+            background: 'rgba(163, 230, 53, 0.1)',
+            border: '1px solid rgba(163, 230, 53, 0.3)',
             fontSize: '0.72rem',
             fontWeight: 700,
             color: '#a3e635',
-            letterSpacing: '0.1em',
+            letterSpacing: '0.08em',
             textTransform: 'uppercase',
-            marginBottom: '14px',
+            marginBottom: '16px',
+            alignSelf: 'flex-start',
           }}>
-            Free · Local-first · No tracking
+            <span>🎬</span> For creators who already buy the products
           </div>
 
+          {/* Headline — the core question */}
           <h1 style={{
-            fontSize: 'clamp(1.4rem, 3vw, 2rem)',
+            fontSize: 'clamp(1.4rem, 2.8vw, 2rem)',
             fontWeight: 800,
             lineHeight: 1.2,
             marginBottom: '14px',
             letterSpacing: '-0.02em',
           }}>
-            <span style={{ color: '#f3f4f6' }}>What is the most valuable</span>
+            <span style={{ color: '#f3f4f6' }}>What's the most valuable</span>
             <br />
             <span style={{
-              background: 'linear-gradient(90deg, #a78bfa, #34d399)',
+              background: 'linear-gradient(90deg, #a78bfa 0%, #34d399 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
             }}>
@@ -158,18 +173,28 @@ export function GalaxyView({ onNavigate, onViewMissionQueue, hasData }: Props) {
             </span>
           </h1>
 
+          {/* What it does — one sentence */}
           <p style={{
             color: '#d1d5db',
             fontSize: '0.95rem',
             lineHeight: 1.65,
-            marginBottom: '20px',
-            maxWidth: '380px',
+            marginBottom: '8px',
+            maxWidth: '420px',
           }}>
-            FrankenFlow analyses receipts you already have, checks which brand campaigns you qualify for, and builds an exact schedule — ranked by real value.
+            FrankenFlow checks the receipts you already have, identifies which brand campaigns you qualify for, and builds an exact schedule ranked by real value.
+          </p>
+          <p style={{
+            color: '#9ca3af',
+            fontSize: '0.84rem',
+            lineHeight: 1.6,
+            marginBottom: '20px',
+            maxWidth: '420px',
+          }}>
+            No guessing. No gatekeeping. All reasoning visible. Every decision explained.
           </p>
 
           {/* Value prop pills */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '24px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px', marginBottom: '24px' }}>
             {VALUE_PROPS.map(vp => (
               <span key={vp.text} style={{
                 display: 'inline-flex',
@@ -178,16 +203,17 @@ export function GalaxyView({ onNavigate, onViewMissionQueue, hasData }: Props) {
                 padding: '4px 10px',
                 borderRadius: '14px',
                 background: 'rgba(45, 53, 97, 0.7)',
-                border: '1px solid rgba(139, 92, 246, 0.25)',
+                border: '1px solid rgba(139, 92, 246, 0.2)',
                 fontSize: '0.78rem',
                 color: '#d1d5db',
+                whiteSpace: 'nowrap',
               }}>
-                <span>{vp.icon}</span> {vp.text}
+                <span role="img" aria-hidden="true">{vp.icon}</span> {vp.text}
               </span>
             ))}
           </div>
 
-          {/* Primary CTA */}
+          {/* CTAs */}
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
             <button
               onClick={onViewMissionQueue}
@@ -201,18 +227,18 @@ export function GalaxyView({ onNavigate, onViewMissionQueue, hasData }: Props) {
                 border: 'none',
                 cursor: 'pointer',
                 transition: 'transform 0.15s ease, box-shadow 0.15s ease',
-                boxShadow: '0 4px 20px rgba(163, 230, 53, 0.4)',
+                boxShadow: '0 4px 20px rgba(163, 230, 53, 0.35)',
                 letterSpacing: '-0.01em',
               }}
               onMouseEnter={e => {
                 if (!prefersReducedMotion) {
                   e.currentTarget.style.transform = 'translateY(-2px)'
-                  e.currentTarget.style.boxShadow = '0 6px 28px rgba(163, 230, 53, 0.55)'
+                  e.currentTarget.style.boxShadow = '0 6px 28px rgba(163, 230, 53, 0.5)'
                 }
               }}
               onMouseLeave={e => {
                 e.currentTarget.style.transform = ''
-                e.currentTarget.style.boxShadow = '0 4px 20px rgba(163, 230, 53, 0.4)'
+                e.currentTarget.style.boxShadow = '0 4px 20px rgba(163, 230, 53, 0.35)'
               }}
             >
               ⚡ Try the demo — 30 seconds
@@ -246,7 +272,9 @@ export function GalaxyView({ onNavigate, onViewMissionQueue, hasData }: Props) {
         </div>
       </section>
 
-      {/* ── HOW IT WORKS (first-time only) ───────────────────── */}
+      {/* ═══════════════════════════════════════════════════════
+          HOW IT WORKS — 3 steps, first-time visitors only
+      ═══════════════════════════════════════════════════════ */}
       {!hasData && (
         <section
           aria-label="How FrankenFlow works"
@@ -255,26 +283,26 @@ export function GalaxyView({ onNavigate, onViewMissionQueue, hasData }: Props) {
             display: 'grid',
             gridTemplateColumns: 'repeat(3, 1fr)',
             gap: '12px',
-            marginBottom: '28px',
+            marginBottom: '24px',
           }}
         >
-          {[
+          {([
             {
               n: '1', icon: '🧾', tab: 'receipts' as AppTab,
               label: 'Upload receipts',
-              desc: 'Import purchase receipts as text or CSV. The engine identifies which products you own.',
+              desc: 'Import your purchase receipts as text or CSV. The engine matches products to active campaigns.',
             },
             {
               n: '2', icon: '⚡', tab: 'dashboard' as AppTab,
               label: 'Run the optimiser',
-              desc: 'Set your available time. The optimiser picks the highest-value campaigns that fit your schedule.',
+              desc: 'Set your available time. The optimiser selects the highest-value campaigns that fit your schedule exactly.',
             },
             {
               n: '3', icon: '📦', tab: 'export' as AppTab,
-              label: 'Approve &amp; export',
-              desc: 'Review each selection, approve the content draft, then export the full package — no auto-publish.',
+              label: 'Approve & export',
+              desc: 'Review each selection, approve your content draft, then export the full package. No auto-publishing.',
             },
-          ].map(step => (
+          ] as const).map(step => (
             <button
               key={step.n}
               onClick={() => onNavigate(step.tab)}
@@ -308,21 +336,22 @@ export function GalaxyView({ onNavigate, onViewMissionQueue, hasData }: Props) {
                 }}>
                   {step.n}
                 </span>
-                <span style={{ fontSize: '1.4rem' }}>{step.icon}</span>
+                <span style={{ fontSize: '1.4rem' }} role="img" aria-hidden="true">{step.icon}</span>
               </div>
               <div style={{ fontWeight: 700, color: '#f3f4f6', fontSize: '0.95rem' }}>
                 {step.label}
               </div>
-              <div
-                style={{ fontSize: '0.8rem', color: '#9ca3af', lineHeight: 1.5 }}
-                dangerouslySetInnerHTML={{ __html: step.desc }}
-              />
+              <div style={{ fontSize: '0.8rem', color: '#9ca3af', lineHeight: 1.5 }}>
+                {step.desc}
+              </div>
             </button>
           ))}
         </section>
       )}
 
-      {/* ── GALAXY MAP header row ────────────────────────────── */}
+      {/* ═══════════════════════════════════════════════════════
+          GALAXY MAP — header row + orbital/list toggle
+      ═══════════════════════════════════════════════════════ */}
       <div style={{
         display: 'flex',
         alignItems: 'center',
@@ -403,32 +432,24 @@ export function GalaxyView({ onNavigate, onViewMissionQueue, hasData }: Props) {
             <ellipse cx="250" cy="250" rx="150" ry="150" fill="none" stroke="rgba(163, 230, 53, 0.08)" strokeWidth="1" strokeDasharray="3 8" />
           </svg>
 
-          {/* Creator centre — mascot */}
+          {/* Creator centre — SVG mascot, properly transparent */}
           <div style={{
             position: 'absolute',
             width: '150px',
             height: '150px',
-            borderRadius: '50%',
-            overflow: 'hidden',
-            border: '3px solid rgba(139, 92, 246, 0.6)',
-            boxShadow: '0 0 50px rgba(139, 92, 246, 0.5), 0 0 100px rgba(163, 230, 53, 0.15)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
             zIndex: 10,
-            background: '#1a1f3a',
+            filter: 'drop-shadow(0 0 20px rgba(139,92,246,0.5)) drop-shadow(0 0 40px rgba(163,230,53,0.15))',
           }}>
             <img
-              src="/frankenflow-logo.png"
+              src="/mascot.svg"
               alt="FrankenFlow mascot"
               aria-hidden="true"
-              style={{
-                width: '230px',
-                height: '150px',
-                objectFit: 'cover',
-                objectPosition: '20% center',
-                mixBlendMode: 'multiply',
-                filter: 'brightness(1.15) saturate(1.1)',
-                display: 'block',
-                marginLeft: '-18px',
-              }}
+              width="150"
+              height="150"
+              style={{ display: 'block', width: '150px', height: '150px' }}
             />
           </div>
 
@@ -489,7 +510,7 @@ export function GalaxyView({ onNavigate, onViewMissionQueue, hasData }: Props) {
         </div>
       )}
 
-      {/* ── List View (accessible + mobile) ──────────────────── */}
+      {/* ── List View ────────────────────────────────────────── */}
       {view === 'list' && (
         <div style={{ maxWidth: '600px', margin: '0 auto', width: '100%' }}>
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -540,24 +561,23 @@ export function GalaxyView({ onNavigate, onViewMissionQueue, hasData }: Props) {
         <div style={{
           display: 'inline-flex',
           alignItems: 'center',
-          gap: '0',
-          padding: '8px 20px',
+          gap: '8px',
+          padding: '10px 20px',
           borderRadius: '32px',
           border: '1px solid rgba(139, 92, 246, 0.2)',
           background: 'rgba(26, 31, 58, 0.5)',
         }}>
           <img
-            src="/frankenflow-logo.png"
-            alt="FrankenFlow"
-            style={{
-              height: '44px',
-              width: 'auto',
-              mixBlendMode: 'multiply',
-              filter: 'brightness(1.1)',
-            }}
+            src="/mascot.svg"
+            alt=""
+            aria-hidden="true"
+            width="32"
+            height="32"
+            style={{ display: 'block', width: '32px', height: '32px' }}
           />
-          <div style={{ marginLeft: '4px', textAlign: 'left' }}>
-            <div style={{ fontSize: '0.65rem', color: '#6b7280', letterSpacing: '0.08em' }}>YOUR CREATIVE UNIVERSE</div>
+          <div style={{ textAlign: 'left' }}>
+            <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#d4a5ff' }}>FrankenFlow</div>
+            <div style={{ fontSize: '0.62rem', color: '#6b7280', letterSpacing: '0.08em' }}>YOUR CREATIVE UNIVERSE</div>
           </div>
         </div>
       </div>

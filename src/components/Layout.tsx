@@ -21,6 +21,7 @@ type LayoutProps = {
 export function Layout({ activeTab, onTabChange, children }: LayoutProps) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+
       {/* ── Header ───────────────────────────────────────────── */}
       <header style={{
         background: 'linear-gradient(90deg, #0a0e27 0%, #1a1f3a 100%)',
@@ -33,33 +34,27 @@ export function Layout({ activeTab, onTabChange, children }: LayoutProps) {
         minHeight: '60px',
       }}>
 
-        {/* Brand lockup — mascot + wordmark */}
+        {/* Brand lockup — SVG wordmark, works on dark background natively */}
         <div style={{
           display: 'flex',
           alignItems: 'center',
-          gap: '0',
           flexShrink: 0,
-          cursor: 'default',
-          paddingRight: '8px',
+          paddingRight: '12px',
           borderRight: '1px solid rgba(139, 92, 246, 0.25)',
+          cursor: 'default',
         }}>
           {/*
-            The official PNG has a white background.
-            mix-blend-mode: multiply makes white regions transparent against
-            the dark navy header, so only the mascot + wordmark show through.
-            The mascot sits in a slightly oversized crop so the orbit ring isn't clipped.
+            wordmark.svg is an SVG with transparent background.
+            The mascot colours (electric green, purple) work directly on dark navy.
+            Text colours are set to white-readable purple shades inside the SVG.
+            No blend mode or filter needed.
           */}
           <img
-            src="/frankenflow-logo.png"
-            alt="FrankenFlow — creator opportunity intelligence"
-            style={{
-              height: '48px',
-              width: 'auto',
-              display: 'block',
-              mixBlendMode: 'multiply',
-              // lighten compensates for multiply darkening the coloured parts
-              filter: 'brightness(1.15) contrast(1.05)',
-            }}
+            src="/wordmark.svg"
+            alt="FrankenFlow"
+            width="200"
+            height="50"
+            style={{ display: 'block', height: '50px', width: 'auto' }}
           />
         </div>
 
@@ -127,6 +122,7 @@ export function Layout({ activeTab, onTabChange, children }: LayoutProps) {
         FrankenFlow — Kiroween 2026 · All data local · Estimated compensation is not guaranteed income ·
         A purchase does not prove product usage or satisfaction
       </footer>
+
     </div>
   )
 }
