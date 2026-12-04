@@ -44,7 +44,7 @@ export function Layout({ activeTab, onTabChange, children }: LayoutProps) {
             }}>
               FrankenFlow
             </div>
-            <div style={{ fontSize: '0.7rem', color: '#9ca3af', letterSpacing: '0.08em' }}>
+            <div style={{ fontSize: '0.76rem', color: '#9ca3af', letterSpacing: '0.08em' }}>
               STITCH THE PIECES · ILLUMINATE THE OPPORTUNITIES
             </div>
           </div>
@@ -58,10 +58,10 @@ export function Layout({ activeTab, onTabChange, children }: LayoutProps) {
               onClick={() => onTabChange(item.id)}
               aria-current={activeTab === item.id ? 'page' : undefined}
               style={{
-                padding: '6px 14px',
+                padding: '8px 16px',
                 borderRadius: '20px',
-                fontSize: '0.82rem',
-                fontWeight: activeTab === item.id ? 600 : 400,
+                fontSize: '0.9rem',
+                fontWeight: activeTab === item.id ? 600 : 500,
                 color: activeTab === item.id ? '#fcd34d' : '#d1d5db',
                 background: activeTab === item.id
                   ? 'rgba(139, 92, 246, 0.2)'
@@ -79,7 +79,7 @@ export function Layout({ activeTab, onTabChange, children }: LayoutProps) {
       </header>
 
       {/* Main content */}
-      <main style={{ flex: 1, padding: '24px', maxWidth: '1200px', width: '100%', margin: '0 auto' }}>
+      <main style={{ flex: 1, padding: '32px 24px', maxWidth: '1400px', width: '100%', margin: '0 auto' }}>
         {children}
       </main>
 

@@ -3,7 +3,15 @@ import type { Campaign } from '../types'
 // ============================================================
 // Fictional Demonstration Campaigns
 // All brands, products, and campaigns are entirely fictional.
+// Dates are generated relative to current date for demonstration.
 // ============================================================
+
+/** Generate dates relative to today for demo campaigns */
+function getFutureDateString(daysFromNow: number): string {
+  const d = new Date()
+  d.setDate(d.getDate() + daysFromNow)
+  return d.toISOString().slice(0, 10)
+}
 
 export const DEMO_CAMPAIGNS: Campaign[] = [
   {
@@ -14,7 +22,7 @@ export const DEMO_CAMPAIGNS: Campaign[] = [
     headline: 'Show your morning glow routine',
     description: 'Create a 60-second reel showing your morning makeup routine featuring Radiant Dawn Foundation.',
     requiredEvidence: ['purchase_receipt', 'published_content'],
-    expiresAt: '2026-01-15',
+    expiresAt: getFutureDateString(42),
     maxSubmissionsPerCreator: 1,
     estimatedCompensationCents: 15000, // $150
     compensationType: 'flat_fee',
@@ -41,7 +49,7 @@ export const DEMO_CAMPAIGNS: Campaign[] = [
     headline: 'Your perfect morning brew',
     description: 'Share a photo of your morning coffee ritual using Dark Thunder beans.',
     requiredEvidence: ['purchase_receipt'],
-    expiresAt: '2026-02-01',
+    expiresAt: getFutureDateString(59),
     maxSubmissionsPerCreator: 2,
     estimatedCompensationCents: 5000, // $50
     compensationType: 'product_credit',
@@ -68,7 +76,7 @@ export const DEMO_CAMPAIGNS: Campaign[] = [
     headline: 'Workout with crystal clear audio',
     description: 'Create a TikTok showing your workout routine while wearing ProSync earbuds.',
     requiredEvidence: ['purchase_receipt', 'product_ownership_attestation'],
-    expiresAt: '2026-01-20',
+    expiresAt: getFutureDateString(17),
     maxSubmissionsPerCreator: 1,
     estimatedCompensationCents: 20000, // $200
     compensationType: 'flat_fee',
@@ -95,7 +103,7 @@ export const DEMO_CAMPAIGNS: Campaign[] = [
     headline: 'Morning wellness routine',
     description: 'Blog post or Instagram carousel about incorporating SuperGreens into your daily routine.',
     requiredEvidence: ['purchase_receipt'],
-    expiresAt: '2026-03-01',
+    expiresAt: getFutureDateString(87),
     maxSubmissionsPerCreator: 1,
     estimatedCompensationCents: 7500, // $75
     compensationType: 'flat_fee',
@@ -122,7 +130,7 @@ export const DEMO_CAMPAIGNS: Campaign[] = [
     headline: 'Street style feature',
     description: 'Create an outfit-of-the-day post featuring CloudWalk Sneakers.',
     requiredEvidence: ['purchase_receipt', 'published_content'],
-    expiresAt: '2026-01-25',
+    expiresAt: getFutureDateString(23),
     maxSubmissionsPerCreator: 1,
     estimatedCompensationCents: 10000, // $100
     compensationType: 'product_credit',
@@ -149,7 +157,7 @@ export const DEMO_CAMPAIGNS: Campaign[] = [
     headline: 'Healthy snacking on the go',
     description: 'Short video showing your favorite FreshBite bar flavor and when you eat it.',
     requiredEvidence: ['purchase_receipt'],
-    expiresAt: '2026-02-10',
+    expiresAt: getFutureDateString(37),
     maxSubmissionsPerCreator: 3,
     estimatedCompensationCents: 3500, // $35
     compensationType: 'flat_fee',
@@ -176,7 +184,7 @@ export const DEMO_CAMPAIGNS: Campaign[] = [
     headline: 'Clean water commitment',
     description: 'YouTube Short or Reel explaining why you switched to filtered water.',
     requiredEvidence: ['purchase_receipt', 'product_ownership_attestation'],
-    expiresAt: '2026-01-31',
+    expiresAt: getFutureDateString(28),
     maxSubmissionsPerCreator: 1,
     estimatedCompensationCents: 12000, // $120
     compensationType: 'flat_fee',
@@ -203,7 +211,7 @@ export const DEMO_CAMPAIGNS: Campaign[] = [
     headline: 'Nighttime skincare routine',
     description: 'Create a relaxing nighttime skincare video featuring the Midnight Repair Serum.',
     requiredEvidence: ['purchase_receipt'],
-    expiresAt: '2026-02-15',
+    expiresAt: getFutureDateString(73),
     maxSubmissionsPerCreator: 1,
     estimatedCompensationCents: 18000, // $180
     compensationType: 'flat_fee',
@@ -230,7 +238,7 @@ export const DEMO_CAMPAIGNS: Campaign[] = [
     headline: 'Pre-gym energy boost',
     description: 'Show your pre-workout ritual with EnduroFuel.',
     requiredEvidence: ['purchase_receipt', 'published_content'],
-    expiresAt: '2026-01-28',
+    expiresAt: getFutureDateString(-3), // EXPIRED (testing)
     maxSubmissionsPerCreator: 1,
     estimatedCompensationCents: 9000, // $90
     compensationType: 'product_credit',
@@ -257,7 +265,7 @@ export const DEMO_CAMPAIGNS: Campaign[] = [
     headline: 'Cozy home vibes',
     description: 'Share a photo or carousel of your favorite HomeHaven candle creating ambiance.',
     requiredEvidence: ['purchase_receipt'],
-    expiresAt: '2026-02-28',
+    expiresAt: getFutureDateString(85),
     maxSubmissionsPerCreator: 2,
     estimatedCompensationCents: 4000, // $40
     compensationType: 'product_credit',
@@ -284,7 +292,7 @@ export const DEMO_CAMPAIGNS: Campaign[] = [
     headline: 'Never run out of battery',
     description: 'Create a TikTok or Reel showing how the TurboMax keeps you powered on the go.',
     requiredEvidence: ['purchase_receipt'],
-    expiresAt: '2026-01-18',
+    expiresAt: getFutureDateString(15),
     maxSubmissionsPerCreator: 1,
     estimatedCompensationCents: 11000, // $110
     compensationType: 'flat_fee',
@@ -311,7 +319,7 @@ export const DEMO_CAMPAIGNS: Campaign[] = [
     headline: 'Relaxation and self-care',
     description: 'Blog post or Instagram post about how you use essential oils in your wellness routine.',
     requiredEvidence: ['purchase_receipt'],
-    expiresAt: '2026-03-15',
+    expiresAt: getFutureDateString(101),
     maxSubmissionsPerCreator: 1,
     estimatedCompensationCents: 6000, // $60
     compensationType: 'product_credit',
@@ -338,7 +346,7 @@ export const DEMO_CAMPAIGNS: Campaign[] = [
     headline: 'Run your personal best',
     description: 'Create a YouTube video or long-form Instagram content reviewing the Marathon Pro after a real run.',
     requiredEvidence: ['purchase_receipt', 'published_content', 'product_ownership_attestation'],
-    expiresAt: '2026-02-20',
+    expiresAt: getFutureDateString(78),
     maxSubmissionsPerCreator: 1,
     estimatedCompensationCents: 25000, // $250
     compensationType: 'flat_fee',
@@ -365,7 +373,7 @@ export const DEMO_CAMPAIGNS: Campaign[] = [
     headline: 'Learning to code made fun',
     description: 'Share a video of your child (or yourself) using the CodeCraft kit and their reaction.',
     requiredEvidence: ['purchase_receipt'],
-    expiresAt: '2026-01-30',
+    expiresAt: getFutureDateString(-8), // EXPIRED (testing)
     maxSubmissionsPerCreator: 1,
     estimatedCompensationCents: 8000, // $80
     compensationType: 'flat_fee',
@@ -392,7 +400,7 @@ export const DEMO_CAMPAIGNS: Campaign[] = [
     headline: 'Daily meditation practice',
     description: 'Create content showing your meditation space and how the MindfulMoment cushion enhances your practice.',
     requiredEvidence: ['purchase_receipt'],
-    expiresAt: '2026-03-01',
+    expiresAt: getFutureDateString(87), // Active but no receipt (ineligible by design)
     maxSubmissionsPerCreator: 1,
     estimatedCompensationCents: 7000, // $70
     compensationType: 'product_credit',

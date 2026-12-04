@@ -33,10 +33,10 @@ export function OpportunitiesView({ store }: Props) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
       <div>
-        <h1 style={{ fontSize: '1.6rem', fontWeight: 700, color: '#f3f4f6', marginBottom: '4px' }}>
+        <h1 style={{ fontSize: '1.9rem', fontWeight: 700, color: '#f3f4f6', marginBottom: '6px' }}>
           Opportunities
         </h1>
-        <p style={{ color: '#9ca3af', fontSize: '0.9rem' }}>
+        <p style={{ color: '#d1d5db', fontSize: '0.95rem' }}>
           Evidence-based eligibility analysis. Inspect the DNA behind each decision.
         </p>
       </div>
@@ -63,7 +63,15 @@ export function OpportunitiesView({ store }: Props) {
       </div>
 
       {filtered.length === 0 && (
-        <p style={{ color: '#6b7280' }}>No opportunities match this filter.</p>
+        <Card style={{ textAlign: 'center', padding: '48px 32px', background: 'rgba(26, 31, 58, 0.5)' }}>
+          <div style={{ fontSize: '2.5rem', marginBottom: '12px' }}>🔬</div>
+          <div style={{ color: '#d1d5db', fontSize: '1rem', marginBottom: '8px', fontWeight: 600 }}>No opportunities match this filter.</div>
+          <div style={{ color: '#9ca3af', fontSize: '0.88rem' }}>
+            {filter === 'eligible' && 'Load demo data or upload receipts to see eligible campaigns.'}
+            {filter === 'selected' && 'Run the optimizer in Mission Control to select opportunities.'}
+            {filter === 'all' && 'Load demo data to populate campaigns.'}
+          </div>
+        </Card>
       )}
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -137,8 +145,8 @@ function OpportunityCard({ opp, expanded, onToggle, onUpdate }: OppCardProps) {
       {/* Header row */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '8px' }}>
         <div style={{ flex: 1 }}>
-          <div style={{ fontWeight: 600, color: '#f3f4f6', fontSize: '0.95rem' }}>{opp.campaign.headline}</div>
-          <div style={{ fontSize: '0.8rem', color: '#9ca3af' }}>{opp.campaign.brand} · {opp.campaign.productName}</div>
+          <div style={{ fontWeight: 600, color: '#f3f4f6', fontSize: '1.02rem' }}>{opp.campaign.headline}</div>
+          <div style={{ fontSize: '0.88rem', color: '#d1d5db', marginTop: '2px' }}>{opp.campaign.brand} · {opp.campaign.productName}</div>
         </div>
         <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' }}>
           {opp.selected && <Badge color="emerald">⚡ Selected</Badge>}
@@ -172,7 +180,7 @@ function OpportunityCard({ opp, expanded, onToggle, onUpdate }: OppCardProps) {
               <DNARow label="Purchase cost" value={formatCents(opp.dna.purchaseCostCents)} neutral />
             )}
             <DNARow label="Published content" value={opp.dna.hasPublishedContent} />
-            <div style={{ padding: '6px 0', fontSize: '0.78rem', color: '#6b7280', fontStyle: 'italic' }}>
+            <div style={{ padding: '8px 10px', fontSize: '0.84rem', color: '#d1d5db', fontStyle: 'italic', background: 'rgba(10,14,39,0.4)', borderRadius: '6px', marginTop: '4px' }}>
               {opp.dna.verificationNotes}
             </div>
           </Section>
@@ -180,13 +188,13 @@ function OpportunityCard({ opp, expanded, onToggle, onUpdate }: OppCardProps) {
           {/* Eligibility */}
           <Section title="✅ Eligibility Check">
             {opp.eligibility.reasons.map((r, i) => (
-              <div key={i} style={{ fontSize: '0.82rem', color: '#34d399', marginBottom: '3px' }}>✓ {r}</div>
+              <div key={i} style={{ fontSize: '0.88rem', color: '#34d399', marginBottom: '5px' }}>✓ {r}</div>
             ))}
             {opp.eligibility.warnings.map((w, i) => (
-              <div key={i} style={{ fontSize: '0.82rem', color: '#fbbf24', marginBottom: '3px' }}>⚠ {w}</div>
+              <div key={i} style={{ fontSize: '0.88rem', color: '#fbbf24', marginBottom: '5px' }}>⚠ {w}</div>
             ))}
             {opp.eligibility.blockers.map((b, i) => (
-              <div key={i} style={{ fontSize: '0.82rem', color: '#f87171', marginBottom: '3px' }}>✗ {b}</div>
+              <div key={i} style={{ fontSize: '0.88rem', color: '#f87171', marginBottom: '5px' }}>✗ {b}</div>
             ))}
           </Section>
 
@@ -265,8 +273,8 @@ function OpportunityCard({ opp, expanded, onToggle, onUpdate }: OppCardProps) {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div style={{ marginBottom: '16px' }}>
-      <div style={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#6b7280', marginBottom: '8px' }}>{title}</div>
+    <div style={{ marginBottom: '18px' }}>
+      <div style={{ fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#9ca3af', marginBottom: '10px', fontWeight: 600 }}>{title}</div>
       {children}
     </div>
   )
@@ -274,12 +282,13 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 function DNARow({ label, value, neutral }: { label: string; value: boolean | string; neutral?: boolean }) {
   const isString = typeof value === 'string'
-  const color = isString || neutral ? '#d1d5db' : value ? '#34d399' : '#6b7280'
+  const color = isString || neutral ? '#f3f4f6' : value ? '#34d399' : '#6b7280'
+  const icon = isString || neutral ? '' : value ? '✓ ' : '✗ '
   return (
-    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', marginBottom: '4px' }}>
-      <span style={{ color: '#9ca3af' }}>{label}</span>
-      <span style={{ color }}>
-        {isString ? value : value ? '✓ yes' : '— no'}
+    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.88rem', marginBottom: '6px', gap: '12px' }}>
+      <span style={{ color: '#d1d5db' }}>{label}</span>
+      <span style={{ color, fontWeight: isString ? 400 : 600 }}>
+        {icon}{isString ? value : value ? 'yes' : 'no'}
       </span>
     </div>
   )

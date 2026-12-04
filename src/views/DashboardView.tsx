@@ -32,30 +32,30 @@ export function DashboardView({ store }: Props) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
       {/* Title */}
-      <div style={{ textAlign: 'center' }}>
-        <h1 style={{ fontSize: '1.8rem', fontWeight: 700, color: '#fcd34d', marginBottom: '6px', letterSpacing: '-0.03em' }}>
+      <div style={{ textAlign: 'center', marginBottom: '8px' }}>
+        <h1 style={{ fontSize: '2.2rem', fontWeight: 700, color: '#fcd34d', marginBottom: '10px', letterSpacing: '-0.03em' }}>
           Mission Control
         </h1>
-        <p style={{ color: '#d4a5ff', fontSize: '1rem', marginBottom: '4px', fontWeight: 500 }}>
+        <p style={{ color: '#d4a5ff', fontSize: '1.1rem', marginBottom: '6px', fontWeight: 600 }}>
           What is the most valuable use of my available time today?
         </p>
-        <p style={{ color: '#9ca3af', fontSize: '0.85rem' }}>
+        <p style={{ color: '#d1d5db', fontSize: '0.92rem' }}>
           Based on what you own, what you qualify for, and how much time you have.
         </p>
       </div>
 
       {/* Load demo CTA when empty */}
       {receipts.length === 0 && (
-        <Card glow="violet" style={{ textAlign: 'center', padding: '40px 20px', border: '2px solid rgba(163, 230, 53, 0.4)', background: 'linear-gradient(135deg, rgba(163, 230, 53, 0.08), rgba(132, 204, 22, 0.08))' }}>
-          <div style={{ fontSize: '3rem', marginBottom: '12px' }}>⚡</div>
-          <h2 style={{ color: '#a3e635', marginBottom: '8px', fontSize: '1.3rem' }}>Load Demo Data</h2>
-          <p style={{ color: '#d1d5db', marginBottom: '20px', maxWidth: '500px', margin: '0 auto 20px' }}>
+        <Card glow="violet" style={{ textAlign: 'center', padding: '56px 32px', border: '2px solid rgba(163, 230, 53, 0.4)', background: 'linear-gradient(135deg, rgba(163, 230, 53, 0.08), rgba(132, 204, 22, 0.08))' }}>
+          <div style={{ fontSize: '3.5rem', marginBottom: '16px' }}>⚡</div>
+          <h2 style={{ color: '#a3e635', marginBottom: '12px', fontSize: '1.5rem', fontWeight: 700 }}>Load Demo Data</h2>
+          <p style={{ color: '#d1d5db', marginBottom: '24px', maxWidth: '540px', margin: '0 auto 24px', fontSize: '1rem', lineHeight: 1.6 }}>
             Try FrankenFlow with 15 fictional campaigns and 10 demo receipts. See the full experience in action.
           </p>
-          <Button onClick={loadDemoData} disabled={isLoading} aria-label="Load fictional demo data" style={{ background: 'linear-gradient(135deg, #a3e635, #84cc16)', color: '#1a1f3a', padding: '12px 32px', fontSize: '1rem' }}>
+          <Button onClick={loadDemoData} disabled={isLoading} aria-label="Load fictional demo data" style={{ background: 'linear-gradient(135deg, #a3e635, #84cc16)', color: '#1a1f3a', padding: '14px 40px', fontSize: '1.05rem', fontWeight: 700 }}>
             {isLoading ? 'Loading…' : '✨ Load Demo Data'}
           </Button>
-          <p style={{ fontSize: '0.75rem', color: '#6b7280', marginTop: '16px' }}>
+          <p style={{ fontSize: '0.82rem', color: '#6b7280', marginTop: '16px' }}>
             All brands, products, and campaigns are entirely fictional.
           </p>
         </Card>
@@ -64,7 +64,7 @@ export function DashboardView({ store }: Props) {
       {/* Stats row */}
       {receipts.length > 0 && (
         <>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '12px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
             <StatCard label="Potential Revenue" value={formatCents(selected.reduce((s, o) => s + o.campaign.estimatedCompensationCents, 0))} sub="estimated, not guaranteed" glow="gold" highlight />
             <StatCard label="Selected Tasks" value={selected.length.toString()} sub={`from ${eligible.length} eligible`} glow="emerald" />
             <StatCard label="Production Time" value={formatMinutes(totalTime)} sub={`of ${formatMinutes(availableMinutes)} available`} glow="violet" />
@@ -73,13 +73,13 @@ export function DashboardView({ store }: Props) {
 
           {/* Time Budget Slider */}
           <Card glow="violet" style={{ background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(109, 40, 217, 0.1))' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', flexWrap: 'wrap', gap: '12px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', flexWrap: 'wrap', gap: '12px' }}>
               <div>
-                <h2 style={{ fontSize: '1.1rem', fontWeight: 600, color: '#d4a5ff' }}>Available Time Budget</h2>
-                <p style={{ fontSize: '0.8rem', color: '#9ca3af' }}>Adjust to see which opportunities fit your schedule</p>
+                <h2 style={{ fontSize: '1.2rem', fontWeight: 600, color: '#d4a5ff' }}>Available Time Budget</h2>
+                <p style={{ fontSize: '0.88rem', color: '#d1d5db', marginTop: '2px' }}>Adjust to see which opportunities fit your schedule</p>
               </div>
               <div style={{ textAlign: 'right' }}>
-                <span style={{ fontSize: '1.6rem', fontWeight: 700, color: '#fcd34d' }}>
+                <span style={{ fontSize: '2rem', fontWeight: 700, color: '#fcd34d' }}>
                   {formatMinutes(availableMinutes)}
                 </span>
               </div>
@@ -94,7 +94,7 @@ export function DashboardView({ store }: Props) {
               aria-label="Available time in minutes"
               style={{ width: '100%', accentColor: '#a3e635', cursor: 'pointer', height: '8px' }}
             />
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', color: '#6b7280', marginTop: '6px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', color: '#9ca3af', marginTop: '8px' }}>
               <span>15 min</span>
               <span>2h</span>
               <span>4h</span>
@@ -110,7 +110,7 @@ export function DashboardView({ store }: Props) {
                 ⚡ Optimize My Day
               </Button>
               {optimizationResult && (
-                <span style={{ alignSelf: 'center', fontSize: '0.8rem', color: '#9ca3af' }}>
+                <span style={{ alignSelf: 'center', fontSize: '0.86rem', color: '#d1d5db' }}>
                   Computed {new Date(optimizationResult.computedAt).toLocaleTimeString()}
                 </span>
               )}
@@ -120,10 +120,10 @@ export function DashboardView({ store }: Props) {
           {/* Selected Opportunities */}
           {selected.length > 0 && (
             <div>
-              <h2 style={{ fontSize: '1.2rem', fontWeight: 600, color: '#a3e635', marginBottom: '8px' }}>
+              <h2 style={{ fontSize: '1.3rem', fontWeight: 600, color: '#a3e635', marginBottom: '10px' }}>
                 🎯 Your Optimized Missions
               </h2>
-              <p style={{ fontSize: '0.85rem', color: '#9ca3af', marginBottom: '12px' }}>
+              <p style={{ fontSize: '0.92rem', color: '#d1d5db', marginBottom: '14px' }}>
                 {selected.length} task{selected.length === 1 ? '' : 's'} selected · {formatMinutes(totalTime)} total · {formatCents(selected.reduce((s, o) => s + o.campaign.estimatedCompensationCents, 0))} est. revenue (not guaranteed)
               </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -160,12 +160,15 @@ export function DashboardView({ store }: Props) {
 
           {/* Demo data notice */}
           {hasDemoData && (
-            <Card style={{ padding: '12px 16px' }}>
-              <p style={{ fontSize: '0.8rem', color: '#6b7280' }}>
-                ⚗️ <strong style={{ color: '#9ca3af' }}>Demo mode:</strong> All campaigns, brands, and receipts are entirely fictional.
+            <Card style={{ padding: '14px 18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+              <p style={{ fontSize: '0.86rem', color: '#d1d5db' }}>
+                ⚗ <strong style={{ color: '#a3e635' }}>Demo mode:</strong> All campaigns, brands, and receipts are entirely fictional.
                 Estimated compensation is not guaranteed income.
                 A purchase does not prove product usage or satisfaction.
               </p>
+              <Button variant="secondary" onClick={loadDemoData} disabled={isLoading} aria-label="Reload demo data with fresh dates" style={{ fontSize: '0.84rem' }}>
+                🔄 Refresh Demo Data
+              </Button>
             </Card>
           )}
         </>
@@ -176,10 +179,10 @@ export function DashboardView({ store }: Props) {
 
 function StatCard({ label, value, sub, glow, highlight }: { label: string; value: string; sub: string; glow: 'none' | 'emerald' | 'violet' | 'gold' | 'copper'; highlight?: boolean }) {
   return (
-    <Card glow={glow} style={{ padding: '16px', background: highlight ? 'linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(217, 119, 6, 0.12))' : undefined }}>
-      <div style={{ fontSize: '0.72rem', color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '4px' }}>{label}</div>
-      <div style={{ fontSize: '1.4rem', fontWeight: 700, color: highlight ? '#fcd34d' : '#f3f4f6' }}>{value}</div>
-      <div style={{ fontSize: '0.72rem', color: '#6b7280' }}>{sub}</div>
+    <Card glow={glow} style={{ padding: '20px', background: highlight ? 'linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(217, 119, 6, 0.12))' : undefined }}>
+      <div style={{ fontSize: '0.78rem', color: '#d1d5db', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px', fontWeight: 500 }}>{label}</div>
+      <div style={{ fontSize: '1.6rem', fontWeight: 700, color: highlight ? '#fcd34d' : '#f3f4f6', marginBottom: '4px' }}>{value}</div>
+      <div style={{ fontSize: '0.78rem', color: '#9ca3af' }}>{sub}</div>
     </Card>
   )
 }
@@ -188,31 +191,31 @@ function OpportunityRow({ opp, rank, onSelect }: { opp: { campaign: { brand: str
   const isApproved = opp.approvedAt && !opp.contentEditedAfterApproval
   const isDemoData = opp.campaign.isDemoData
   return (
-    <Card glow="emerald" style={{ padding: '14px 18px', cursor: 'pointer', border: rank <= 3 ? '2px solid rgba(163, 230, 53, 0.4)' : undefined }} onClick={onSelect}>
+    <Card glow="emerald" style={{ padding: '18px 20px', cursor: 'pointer', border: rank <= 3 ? '2px solid rgba(163, 230, 53, 0.5)' : undefined }} onClick={onSelect}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flex: 1 }}>
           <div style={{
-            width: '32px',
-            height: '32px',
+            width: '38px',
+            height: '38px',
             borderRadius: '50%',
-            background: rank === 1 ? 'linear-gradient(135deg, #fcd34d, #fbbf24)' : rank === 2 ? 'linear-gradient(135deg, #d4a5ff, #a78bfa)' : 'rgba(163, 230, 53, 0.2)',
+            background: rank === 1 ? 'linear-gradient(135deg, #fcd34d, #fbbf24)' : rank === 2 ? 'linear-gradient(135deg, #d4a5ff, #a78bfa)' : 'rgba(163, 230, 53, 0.25)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             fontWeight: 700,
-            fontSize: '0.9rem',
+            fontSize: '1rem',
             color: rank <= 2 ? '#1a1f3a' : '#a3e635',
           }}>
             #{rank}
           </div>
           <div style={{ flex: 1 }}>
-            <div style={{ fontWeight: 600, color: '#f3f4f6', fontSize: '0.95rem' }}>
+            <div style={{ fontWeight: 600, color: '#f3f4f6', fontSize: '1.02rem' }}>
               {opp.campaign.headline}
-              {isDemoData && <span style={{ marginLeft: '6px', fontSize: '0.7rem', color: '#6b7280' }}>(Demo)</span>}
+              {isDemoData && <span style={{ marginLeft: '8px', fontSize: '0.76rem', color: '#9ca3af' }}>(Demo)</span>}
             </div>
-            <div style={{ fontSize: '0.8rem', color: '#9ca3af' }}>{opp.campaign.brand}</div>
+            <div style={{ fontSize: '0.88rem', color: '#d1d5db', marginTop: '2px' }}>{opp.campaign.brand}</div>
             {opp.selectionReason && (
-              <div style={{ fontSize: '0.72rem', color: '#6b7280', marginTop: '2px', fontStyle: 'italic' }}>
+              <div style={{ fontSize: '0.78rem', color: '#9ca3af', marginTop: '4px', fontStyle: 'italic' }}>
                 {opp.selectionReason}
               </div>
             )}
